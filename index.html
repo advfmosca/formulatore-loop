@@ -793,7 +793,10 @@ function renderHome(){
     const tt = el("div", null, m);
     el("h3", {text:d.nome}, tt);
     el("p", {text:"«" + d.scritta + "» · " + totalCans(d) + " bombolette · " + euro(totalCans(d) * PRICE)}, tt);
-    const b = el("button", {class:"btn", type:"button", text:"Apri"}, m); b.addEventListener("click", open);
+    const acts = el("div", {class:"row"}, m);
+    const cl = el("button", {class:"btn", type:"button", text:"Copia lista", "aria-label":"Copia la lista di " + d.nome}, acts);
+    cl.addEventListener("click", () => copy(listText(d), "Lista di " + d.nome + " copiata"));
+    const b = el("button", {class:"btn primary", type:"button", text:"Apri"}, acts); b.addEventListener("click", open);
     lineup(c, d);
   });
 }
