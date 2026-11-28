@@ -580,15 +580,17 @@ function listText(d){
 }
 
 /* ================= Salvataggio (nel browser di questo dispositivo) ================= */
-/* combos.json nel repository: i disegni di partenza e quelli che aggiunge Claude.
-   localStorage: le tue modifiche, i disegni nuovi, quelli eliminati e i tuoi colori. */
+/* combos.json nel repository: le combo di Francesco e quelle che aggiunge Claude.
+   Si caricano solo sui dispositivi aperti almeno una volta con il link personale ?mie;
+   chi apre il link normale parte vuoto.
+   localStorage: le modifiche, i disegni nuovi, quelli eliminati e i colori di chi usa quel dispositivo. */
 const LS_KEY = "formulatore-loop:v1";
 let base = {};
 function readLocal(){
   try {
     const v = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
-    return {designs: v.designs && typeof v.designs === "object" && !Array.isArray(v.designs) ? v.designs : {}, deleted: Array.isArray(v.deleted) ? v.deleted.map(String) : [], inventory: Array.isArray(v.inventory) ? v.inventory.map(String) : null};
-  } catch(e){ return {designs:{}, deleted:[], inventory:null}; }
+    return {designs: v.designs && typeof v.designs === "object" && !Array.isArray(v.designs) ? v.designs : {}, deleted: Array.isArray(v.deleted) ? v.deleted.map(String) : [], inventory: Array.isArray(v.inventory) ? v.inventory.map(String) : null, mie: v.mie === true};
+  } catch(e){ return {designs:{}, deleted:[], inventory:null, mie:false}; }
 }
 let localData = readLocal();
 function writeLocal(){
@@ -780,7 +782,7 @@ function renderHome(){
   if (!designs.length){
     const e = el("div", {class:"empty"}, viewEl);
     if (!booted){ el("b", {text:"Carico i tuoi disegni…"}, e); }
-    else { el("b", {text:"Nessun disegno ancora"}, e); el("span", {text: canWrite ? "Crea il primo con «+ Nuovo disegno», oppure chiedimi una combo in chat: la aggiungo qui." : "Quando ne verranno aggiunti, li vedrai qui."}, e); }
+    else { el("b", {text:"Nessun disegno ancora"}, e); el("span", {text: localData.mie ? "Crea il primo con «+ Nuovo disegno», oppure chiedimi una combo in chat: la aggiungo qui." : "Crea il primo con «+ Nuovo disegno»: scegli la scritta, da dove partire con i colori e quanti colori vuoi, e il Formulatore compone il pezzo."}, e); }
     return;
   }
   const grid = el("div", {class:"grid"}, viewEl);
@@ -1214,11 +1216,19 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitA
 render();
 (async function start(){
   let baseInv = [];
-  try {
-    const r = await fetch("combos.json", {cache:"no-cache"});
-    if (r.ok){ const j = await r.json(); if (j && j.combos && typeof j.combos === "object" && !Array.isArray(j.combos)) base = j.combos; if (j && Array.isArray(j.inventario)) baseInv = j.inventario.map(String); }
-    else setStatus("err", "Non trovo i disegni di partenza: vedi solo quelli di questo dispositivo");
-  } catch(e){ setStatus("err", "Senza rete: vedi solo i disegni di questo dispositivo"); }
+  /* ?mie accende le combo personali su questo dispositivo, ?mie=0 le spegne; la scelta resta salvata */
+  const qs = new URLSearchParams(location.search);
+  if (qs.has("mie")){
+    localData.mie = qs.get("mie") !== "0";
+    try { localStorage.setItem(LS_KEY, JSON.stringify(localData)); } catch(e) {}
+  }
+  if (localData.mie){
+    try {
+      const r = await fetch("combos.json", {cache:"no-cache"});
+      if (r.ok){ const j = await r.json(); if (j && j.combos && typeof j.combos === "object" && !Array.isArray(j.combos)) base = j.combos; if (j && Array.isArray(j.inventario)) baseInv = j.inventario.map(String); }
+      else setStatus("err", "Non trovo le combo personali: vedi solo i disegni di questo dispositivo");
+    } catch(e){ setStatus("err", "Senza rete: vedi solo i disegni di questo dispositivo"); }
+  }
   inventory = new Set((localData.inventory || baseInv).filter(x => BY.has(x)));
   rebuild();
   booted = true;
