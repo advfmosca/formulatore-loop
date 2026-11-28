@@ -844,6 +844,16 @@ function renderHome(){
     el("h3", {text:d.nome}, tt);
     el("p", {text:"«" + d.scritta + "» · " + totalCans(d) + " bombolette · " + euro(totalCans(d) * PRICE)}, tt);
     const acts = el("div", {class:"row"}, m);
+    if (canWrite){
+      /* due tocchi: il primo chiede conferma, il secondo elimina; dopo 5 s torna normale */
+      const del = el("button", {class:"btn danger", type:"button", text:"Elimina", "aria-label":"Elimina " + d.nome}, acts);
+      const disarm = () => { delete del.dataset.armed; del.classList.remove("armed"); del.textContent = "Elimina"; del.setAttribute("aria-label", "Elimina " + d.nome); };
+      del.addEventListener("click", () => {
+        if (del.dataset.armed){ removeDesign(d); return; }
+        del.dataset.armed = "1"; del.classList.add("armed"); del.textContent = "Conferma"; del.setAttribute("aria-label", "Conferma: elimina " + d.nome);
+        setTimeout(() => { if (del.isConnected && del.dataset.armed) disarm(); }, 5000);
+      });
+    }
     const cl = el("button", {class:"btn", type:"button", text:"Copia lista", "aria-label":"Copia la lista di " + d.nome}, acts);
     cl.addEventListener("click", () => copy(listText(d), "Lista di " + d.nome + " copiata"));
     const b = el("button", {class:"btn primary", type:"button", text:"Apri"}, acts); b.addEventListener("click", open);
