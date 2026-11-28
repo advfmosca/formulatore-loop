@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Formulatore Loop</title>
+<meta name="description" content="Formulatore di combo Loop Colors 400 ml: procedura guidata, alternativa consigliata per ogni colore, i tuoi colori e lista da ordinare.">
+<meta name="theme-color" content="#121413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 y=%278%27 width=%2714%27 height=%2722%27 rx=%274%27 fill=%27%23f20085%27/%3E%3Crect x=%2712%27 y=%272%27 width=%278%27 height=%277%27 rx=%272%27 fill=%27%23ffff51%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: testata con le azioni, poi una vista alla volta: i tuoi disegni, la procedura guidata, il disegno aperto, i tuoi colori. Il catalogo si apre in un pannello sopra. */
+:root{
+  --bg:#e6e7e3;
+  --surface:#f4f4f1;
+  --raised:#ffffff;
+  --ink:#1a1c1b;
+  --muted:#5b605d;
+  --line:#cfd2cd;
+  --cap:#aeb3ad;
+  --focus:#2448c9;
+  --warn:#a3410f;
+  --ok:#2f6b3a;
+  --scrim:rgba(20,22,21,.45);
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-piece:"Bowlby One",Impact,"Arial Black",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121413; --surface:#1b1e1c; --raised:#232624; --ink:#eceeea; --muted:#9aa19c; --line:#2c312e; --cap:#5d635f; --focus:#86a6ff; --warn:#f2a77a; --ok:#8fd39b; --scrim:rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121413; --surface:#1b1e1c; --raised:#232624; --ink:#eceeea; --muted:#9aa19c; --line:#2c312e; --cap:#5d635f; --focus:#86a6ff; --warn:#f2a77a; --ok:#8fd39b; --scrim:rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+a{color:var(--focus)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+h2{font-family:var(--f-head);font-stretch:115%;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;text-wrap:balance}
+h3{font-family:var(--f-head);font-stretch:115%;font-weight:800;font-size:20px;line-height:1.1;margin:0;overflow-wrap:anywhere}
+
+/* Testata */
+.head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-block:4px 18px;border-bottom:1px solid var(--line)}
+.brand{display:grid;gap:6px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--f-head);font-stretch:125%;font-weight:800;font-size:clamp(34px,6vw,58px);line-height:.95;letter-spacing:-.01em;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.status{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cap);flex:none}
+.status[data-s="ok"]::before{background:var(--ok)}
+.status[data-s="busy"]::before{background:var(--focus)}
+.status[data-s="err"]{color:var(--warn)}
+.status[data-s="err"]::before{background:var(--warn)}
+.view{padding-top:24px}
+.lede{max-width:66ch;margin:0;color:var(--muted);font-size:15.5px}
+
+/* Bottoni */
+.btn{flex:none;font:600 13px var(--f-body);padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.big{padding:12px 18px;font-size:15px;border-radius:11px}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.danger{color:var(--warn)}
+.btn.danger.armed{background:var(--warn);color:var(--surface);border-color:var(--warn)}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Bomboletta */
+.can{--c:#ccc;position:relative;width:13px;height:30px;border-radius:5px 5px 3px 3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),inset -3px 0 0 rgba(0,0,0,.10),inset 2px 0 0 rgba(255,255,255,.18);margin-top:8px;flex:none}
+.can::before{content:"";position:absolute;left:3px;top:-7px;width:7px;height:6px;border-radius:2px 2px 0 0;background:var(--cap)}
+.can.todo{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--cap)}
+.lineup{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap}
+.lineup .sep{width:8px}
+.cost{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* Anteprima */
+.canvas{position:relative;border-radius:8px;overflow:hidden;background:#d9dbd6;aspect-ratio:10/3;max-width:100%;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.45)}
+.canvas svg{display:block;width:100%;height:100%}
+.ly{transition:opacity .25s ease}
+.focusing .ly{opacity:.12}
+.focusing .ly.on{opacity:1}
+.piece{transform-box:view-box;transform-origin:50% 50%}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.25,1.25)}
+@keyframes pop{from{transform:scale(.94) rotate(-1deg)}to{transform:none}}
+
+/* I tuoi disegni */
+.homehead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;min-width:0}
+.dmeta{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.dmeta p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.empty{padding:40px 20px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);display:grid;gap:12px;justify-items:center}
+.empty b{color:var(--ink);font-size:18px}
+
+/* Procedura guidata */
+.wz{max-width:980px;display:grid;gap:22px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.steps li{font:600 12px var(--f-body);padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.steps li[aria-current="step"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.steps li.done{color:var(--ink)}
+.q{display:grid;gap:8px}
+.q p{margin:0;color:var(--muted)}
+.q > .btn{justify-self:start}
+.bigin{font-family:var(--f-piece);font-size:clamp(22px,5vw,34px);letter-spacing:.03em;text-transform:uppercase;width:100%;max-width:520px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--raised);color:var(--ink)}
+.txtin{font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink);width:100%;max-width:520px}
+.wznav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.ocards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ocard{display:grid;gap:6px;text-align:left;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer}
+.ocard:hover{border-color:var(--ink)}
+.ocard[aria-pressed="true"]{border:2.5px solid var(--ink);background:var(--raised)}
+.ocard b{font-family:var(--f-head);font-stretch:112%;font-size:18px}
+.ocard span{font-size:13px;color:var(--muted);line-height:1.4}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.scheme{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.scard{display:grid;gap:8px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.scard b{font-size:15px}
+.scard span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--raised);width:fit-content}
+.stepper button{border:0;background:transparent;padding:6px 12px;cursor:pointer;font-weight:700;font-size:16px}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{font-family:var(--f-mono);font-size:15px;min-width:26px;text-align:center}
+.stepper.sm button{padding:3px 8px;font-size:13px}
+.stepper.sm output{font-size:12.5px;min-width:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:600 12.5px var(--f-body);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chips i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+
+/* Disegno aperto */
+.ed{display:grid;gap:18px}
+.edtop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.edfields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
+.field{display:grid;gap:4px}
+.field label{font-size:12px;color:var(--muted)}
+.field select,.field input{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--raised);color:var(--ink);width:100%}
+.edbody{display:grid;gap:18px}
+@media (min-width:1000px){.edbody{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.edart{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.edart{display:grid;gap:10px;min-width:0}
+.brief{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.brief b{color:var(--ink);font-weight:600}
+.comment{margin:0;font-size:14px;line-height:1.55;border-top:1px solid var(--line);padding-top:12px}
+.comment small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.groups{display:grid;gap:14px;min-width:0}
+.grp{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.grphead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 4px 4px}
+.grphead b{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.grphead span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.sw{display:grid;gap:4px;border-radius:10px;padding:4px;min-width:0}
+.sw.on{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.swrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.swmain{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:transparent;border:0;padding:4px;border-radius:9px;cursor:pointer;min-width:0}
+.chip{width:36px;height:36px;border-radius:8px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);display:block}
+.chip.todo{background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1.5px var(--cap)}
+.swt{display:grid;min-width:0}
+.role{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nm{font-weight:650;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.lp{font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--muted);margin-left:4px}
+.note{font-size:12px;color:var(--muted);line-height:1.35}
+.tag{display:inline-block;font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.tag.tuo{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.tag.mio{background:var(--ink);color:var(--surface)}
+.tag.have{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.buy{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.low{color:var(--warn);font-weight:600}
+.okc{color:var(--ok);font-weight:600}
+.side{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hex{font-family:var(--f-mono);font-size:12px;padding:5px 7px;border-radius:7px;border:1px dashed var(--line);background:transparent;cursor:pointer;user-select:all;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.hex:hover{border-style:solid;border-color:var(--ink)}
+.alt{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;margin-left:50px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);font-size:12.5px;line-height:1.35;background:var(--raised)}
+.alt .chip{width:18px;height:18px;border-radius:4px}
+.alt b{font-weight:650}
+.alt .why{color:var(--muted)}
+.roleinput{font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--ink);width:12ch}
+
+/* I miei colori */
+.inv{display:grid;gap:14px}
+.invgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.ic{display:grid;gap:4px;text-align:left;padding:6px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;min-width:0;position:relative}
+.ic[aria-pressed="true"]{border:2.5px solid var(--ok)}
+.ic[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:10px;font-weight:800;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7)}
+.ic .sw-c{height:38px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ic b{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.ic span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.search{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:520px}
+
+/* Catalogo */
+.picker{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--scrim);padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.pk{width:min(780px,100%);max-height:100%;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);background:var(--raised);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden}
+.pkhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:16px 16px 10px}
+.pkhead h2{font-size:20px}
+.pkhead p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.pksearch{padding:0 16px 10px}
+.pksearch input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.pkfams{padding:0 16px 10px;overflow-x:auto;flex-wrap:nowrap}
+.pkbody{overflow-y:auto;padding:0 16px 18px;border-top:1px solid var(--line);overscroll-behavior:contain}
+.pkbody h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px;font-weight:650}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
+.sx{display:grid;gap:4px;text-align:left;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;min-width:0}
+.sx:hover{border-color:var(--ink)}
+.sx[aria-current="true"]{border:2px solid var(--ink)}
+.sx .sw-c{height:40px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sx b{font-size:12px;font-weight:650;line-height:1.2;overflow-wrap:anywhere}
+.sx span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.sx em{font-style:normal;font-size:11px;color:var(--muted);line-height:1.25}
+.pknone{color:var(--muted);font-size:14px;padding:20px 0}
+
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:8px;color:var(--muted);font-size:13px;max-width:82ch}
+.foot p{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);font:500 13px var(--f-mono);padding:9px 14px;border-radius:999px;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.ly,.toast{transition:none}}
+.view{min-height:72vh}
+.status{min-height:1.6em}
+@media (max-width:900px){.status{flex-basis:100%}}
+@media (max-width:700px){.txtin,.field input,.field select,.roleinput{font-size:16px}}
+.grid{align-items:start}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="head">
+    <div class="brand">
+      <p class="eyebrow">Loop Colors 400 ml</p>
+      <h1>Formulatore</h1>
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" id="go-home">I tuoi disegni</button>
+      <button class="btn" type="button" id="go-inv">I miei colori</button>
+      <button class="btn primary" type="button" id="go-new" style="visibility:hidden">+ Nuovo disegno</button>
+      <span class="status" id="status" data-s="idle" role="status" aria-live="polite">Carico…</span>
+    </div>
+  </header>
+
+  <main class="view" id="view"></main>
+
+  <footer class="foot">
+    <p>Ogni colore ha sempre un'alternativa consigliata. Per lettere, fondi ed extra è il colore Loop più vicino, ma abbastanza diverso da vedersi. Per il design è un altro tono della stessa tinta delle lettere. Per l'outline è quello che stacca di più. Se hai segnato i tuoi colori, vengono proposti per primi.</p>
+    <p>Lo stacco dell'outline è il rapporto di contrasto di luminosità con le lettere: sotto 3:1 il bordo si legge poco da lontano. L'anteprima è su sfondo in tinta unita: il primo fondo riempie tutto, gli altri fanno nuvola, fascia e pois.</p>
+    <p>I codici HEX sono quelli dei campioni digitali sulla pagina Astrofat (letti il 28/11/2026): sono la resa a schermo, la vernice vera può scostarsi un po'. Prezzo Astrofat 4,40 € a bomboletta, spedizione gratuita sopra 89,90 €. <a href="https://www.astrofat.it/products/loop-colors-400ml-top-graffiti-spray-paint" target="_blank" rel="noopener">Apri Loop 400 ml su Astrofat</a></p>
+  </footer>
+</div>
+
+<div class="picker" id="picker" hidden>
+  <div class="pk" role="dialog" aria-modal="true" aria-labelledby="pk-title">
+    <div class="pkhead">
+      <div><h2 id="pk-title">Scegli un colore</h2><p id="pk-sub"></p></div>
+      <button class="btn" type="button" id="pk-close">Chiudi</button>
+    </div>
+    <div class="pksearch"><input id="pk-q" type="search" placeholder="Cerca per nome o codice, es. PORTO o 161" autocomplete="off" aria-label="Cerca un colore"></div>
+    <div class="chips pkfams" id="pk-fams" role="group" aria-label="Famiglie di colore"></div>
+    <div class="pkbody" id="pk-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= Catalogo ================= */
+/* [codice, nome, hex, L, C, H (OKLCH), disponibile] */
+const CATALOG = [["LP-100","WHITE","#ffffff",1.0,0.0,90,1],["LP-103","BLACK MATT","#303339",0.321,0.011,264,1],["LP-104","BLACK","#17181c",0.21,0.008,275,1],["LP-105","BLACK GLOSS","#06060b",0.125,0.013,284,1],["LP-106","MADRID","#fff48c",0.954,0.126,103,1],["LP-107","BARCELONA","#fff065",0.942,0.158,103,1],["LP-108","VALENCIA","#ffd600",0.885,0.182,95,1],["LP-120","AMSTERDAM","#f59f40",0.773,0.148,65,1],["LP-121","HAARLEM","#f28b2d",0.733,0.16,57,1],["LP-122","UTRECHT","#e67800",0.685,0.169,55,1],["LP-123","ROTTERDAM","#a93c05",0.505,0.154,41,1],["LP-125","BREDA","#f7ac6b",0.803,0.12,61,1],["LP-126","HELMOND","#f39041",0.745,0.151,56,1],["LP-127","ROSENDHAL","#ef7d00",0.705,0.174,55,1],["LP-128","ARNHEM","#ed7004",0.683,0.18,50,1],["LP-129","TILBURG","#eb5d0b",0.654,0.191,43,1],["LP-130","OSS","#f14e25",0.647,0.206,35,1],["LP-131","BRUSSELS","#c55b03",0.593,0.157,49,1],["LP-136","MANCHESTER","#ff381c",0.651,0.236,31,1],["LP-137","LIVERPOOL","#ff0000",0.628,0.258,29,1],["LP-138","NEWCASTLE","#eb231d",0.602,0.231,29,1],["LP-139","YORK","#df0005",0.568,0.233,29,1],["LP-140","LEEDS","#7a1713",0.379,0.134,28,1],["LP-141","CAMBRIDGE","#441b0a",0.28,0.069,42,1],["LP-142","DERBY","#ff5c74",0.695,0.198,15,1],["LP-143","BRISTOL","#ff404d",0.661,0.225,23,1],["LP-144","BRIGHTON","#f72e31",0.631,0.233,27,1],["LP-145","OXFORD","#af1c21",0.487,0.181,26,1],["LP-146","LONDON","#850e00",0.394,0.153,31,1],["LP-147","BIRMINGHAM","#ff6699",0.716,0.191,2,1],["LP-148","NOTTINGHAM","#ef7c71",0.714,0.143,27,1],["LP-149","WARSAW","#b30155",0.494,0.198,4,1],["LP-150","DUBLIN","#f6eae9",0.946,0.013,23,1],["LP-151","GALWAY","#f3d0cb",0.886,0.04,28,1],["LP-152","DUNDALK","#f4a9be",0.812,0.092,1,1],["LP-153","WATERFORD","#b8143e",0.504,0.192,16,1],["LP-154","LIMERICK","#f7c2cd",0.864,0.062,5,1],["LP-155","SWORDS","#ed92a6",0.759,0.112,6,1],["LP-156","CORK","#8c2f37",0.444,0.126,19,1],["LP-157","SLIGO","#d2657b",0.643,0.139,9,1],["LP-158","FARO","#fe9ab9",0.797,0.124,0,1],["LP-159","BEJA","#fe7ab9",0.75,0.174,352,1],["LP-160","COIMBRA","#ff59b5",0.711,0.219,350,1],["LP-161","PORTO","#f20085",0.624,0.254,359,1],["LP-162","AMADORA","#b4076a",0.505,0.204,355,1],["LP-163","LISBOA","#7a2133",0.395,0.123,13,1],["LP-164","THESSALONIKI","#860650",0.408,0.164,354,1],["LP-165","LEICHESTER","#9a2500",0.452,0.158,35,1],["LP-180","VILNIUS","#ccccff",0.862,0.07,285,1],["LP-181","KALMAR","#bcadd3",0.773,0.056,303,1],["LP-182","MALMO","#9c82c0",0.654,0.095,303,1],["LP-183","GOTEBERG","#7d6bae",0.573,0.103,295,1],["LP-184","MORA","#50388d",0.415,0.135,293,1],["LP-185","FALUN","#341a5a",0.293,0.109,298,1],["LP-186","STOCKHOLM","#ddcfde",0.87,0.025,324,1],["LP-188","OULU","#c98bbe",0.715,0.101,333,1],["LP-189","OSLO","#b068a8",0.619,0.124,331,1],["LP-190","COPENHAGEN","#7c0167",0.399,0.174,338,1],["LP-191","MOSS","#693e91",0.455,0.135,306,1],["LP-192","SKAGEN","#592440",0.346,0.086,350,1],["LP-193","RIGA","#663366",0.408,0.102,327,1],["LP-194","TALLINN","#330033",0.225,0.104,328,1],["LP-195","ODENSE","#570045",0.309,0.134,340,1],["LP-199","MONACO","#93d4f4",0.837,0.08,230,1],["LP-200","PARIS","#cbebf9",0.921,0.039,226,1],["LP-201","NANCY","#ace4f7",0.887,0.063,221,1],["LP-202","STRASBOURG","#79daff",0.842,0.105,225,1],["LP-203","METZ","#00b5f9",0.729,0.154,235,1],["LP-204","LENS","#009cf0",0.667,0.164,244,1],["LP-205","LILLE","#045cff",0.546,0.252,262,1],["LP-206","RENNES","#0051d7",0.488,0.216,261,1],["LP-207","CALAIS","#003c9f",0.395,0.17,261,1],["LP-208","BREST","#002177",0.3,0.15,263,1],["LP-209","BORDEAUX","#d3e0ec",0.9,0.022,246,1],["LP-210","NANTES","#92bfdc",0.783,0.063,237,1],["LP-213","MARSEILLE","#cae2f4",0.901,0.036,240,1],["LP-214","NIMES","#a1cced",0.826,0.065,242,1],["LP-215","MONTPELLIER","#6aa6d2",0.701,0.09,241,1],["LP-217","NICE","#164d9b",0.432,0.139,258,1],["LP-218","AJACCIO","#0d1c35",0.228,0.053,260,1],["LP-219","TAVERNY","#3376b9",0.555,0.125,251,1],["LP-220","GENEVA","#005a7e",0.441,0.093,234,1],["LP-221","BASEL","#0000ff",0.452,0.313,264,1],["LP-222","ATHENS","#004157",0.351,0.069,229,1],["LP-224","PERPIGNAN","#002843",0.267,0.066,244,1],["LP-248","SAN MARINO","#004151",0.347,0.064,221,1],["LP-249","COMO","#a7e2e2",0.873,0.06,196,1],["LP-250","TORINO","#d9fdff",0.969,0.037,201,1],["LP-251","MILANO","#66cece",0.79,0.097,195,1],["LP-252","BERGAMO","#00abc4",0.681,0.119,213,1],["LP-253","BRESCIA","#008f9d",0.594,0.102,207,1],["LP-254","VENEZIA","#005c72",0.44,0.081,221,1],["LP-255","BOLZANO","#00363f",0.306,0.053,213,1],["LP-256","PIACENZA","#c3e9d5",0.901,0.048,162,1],["LP-257","PARMA","#92dab6",0.831,0.088,162,1],["LP-258","MODENA","#36cd95",0.757,0.149,163,1],["LP-259","REGGIO EMILIA","#2eb47e",0.686,0.139,161,1],["LP-260","BOLOGNA","#1a8e5c",0.573,0.125,159,1],["LP-262","LA SPEZIA","#c5f0a4",0.907,0.109,132,1],["LP-263","PISA","#9fee88",0.874,0.155,139,1],["LP-264","PRATO","#8fd977",0.814,0.15,138,1],["LP-265","LUCCA","#77c664",0.753,0.154,140,1],["LP-266","FIRENZE","#40b343",0.678,0.184,144,1],["LP-267","SIENA","#489535",0.6,0.152,140,1],["LP-268","LIVORNO","#245f1d",0.431,0.116,142,1],["LP-269","PERUGIA","#162d15",0.271,0.052,143,1],["LP-270","SASSARI","#c4dfcd",0.879,0.038,156,1],["LP-271","CAGLIARI","#a1c9af",0.8,0.056,156,1],["LP-272","MESSINA","#6b9a8c",0.648,0.055,174,1],["LP-273","CATANIA","#005945",0.413,0.081,171,1],["LP-274","PALERMO","#003e34",0.325,0.06,178,1],["LP-275","ROMA","#f1f788",0.949,0.135,111,1],["LP-276","MORIMONDO","#ffff51",0.971,0.186,109,1],["LP-277","NAPOLI","#e0e600",0.89,0.197,112,1],["LP-278","SALERNO","#c0ca00",0.804,0.18,113,1],["LP-279","FOGGIA","#aab300",0.735,0.164,113,1],["LP-281","CATANZARO","#595b00",0.454,0.1,111,1],["LP-283","LECCE","#383b00",0.338,0.075,113,1],["LP-298","TIRANA","#2c3300",0.304,0.071,118,1],["LP-300","ZAGREB","#f2ebb1",0.932,0.075,102,1],["LP-301","BRATISLAVA","#ffe362",0.915,0.149,97,1],["LP-302","BUCAREST","#f9cd00",0.861,0.176,93,1],["LP-303","BUDAPEST","#bf9e00",0.708,0.145,94,1],["LP-304","PRAGA","#917700",0.577,0.118,94,1],["LP-305","BELGRADE","#5a4711",0.407,0.074,89,1],["LP-306","VIENNA","#faecd8",0.949,0.03,77,1],["LP-307","KREMS","#e5cfa2",0.862,0.064,85,1],["LP-308","LINZ","#ceaa6c",0.756,0.09,80,1],["LP-309","WELS","#846320",0.521,0.093,81,1],["LP-311","GRAZ","#453410",0.336,0.057,83,1],["LP-312","BADEN","#331816",0.247,0.044,25,1],["LP-314","HAMBURG","#f3bc89",0.833,0.092,64,1],["LP-315","BREMEN","#fd9d69",0.784,0.133,48,1],["LP-316","HANNOVER","#d96f0f",0.653,0.161,53,1],["LP-317","DORTMUND","#ae5411",0.548,0.137,50,1],["LP-318","HALLE","#57331f",0.361,0.061,49,1],["LP-319","MUNCHEN","#fce3cd",0.93,0.04,64,1],["LP-322","MAINZ","#753829",0.417,0.09,35,1],["LP-323","FRANKFURT","#663e25",0.406,0.068,52,1],["LP-324","BONN","#472d1e",0.325,0.046,51,1],["LP-325","KOLN","#2f0c0d",0.215,0.057,22,1],["LP-326","LEIPZIG","#dc803a",0.688,0.141,55,1],["LP-327","INNSBRUCK","#b49252",0.678,0.092,82,1],["LP-328","DUESSELDORF","#512900",0.328,0.078,59,1],["LP-329","BERN","#8b5b33",0.515,0.084,59,1],["LP-330","ZURICH","#c5743f",0.638,0.123,52,1],["LP-340","LOS ANGELES","#e6e4e1",0.92,0.005,78,1],["LP-341","SAN DIEGO","#b0bdb5",0.786,0.018,159,1],["LP-342","SAN JOSE","#90a7a1",0.709,0.027,178,1],["LP-343","SAN FRANCISCO","#7a908b",0.635,0.026,180,1],["LP-344","OAKLAND","#4e5b58",0.459,0.017,180,1],["LP-345","SACRAMENTO","#313d3b",0.348,0.016,184,1],["LP-346","LONG BEACH","#262d2b",0.29,0.01,176,1],["LP-347","HOUSTON","#edd9d2",0.9,0.024,40,1],["LP-348","SAN ANTONIO","#c9a49e",0.75,0.045,29,1],["LP-349","DALLAS","#9c6d66",0.581,0.062,29,1],["LP-350","AUSTIN","#64413b",0.414,0.05,30,1],["LP-351","EL PASO","#3c2420",0.29,0.038,30,1],["LP-352","NEW YORK","#d8d8d7",0.882,0.001,106,1],["LP-353","BOSTON","#c6cdd9",0.847,0.018,261,1],["LP-354","CHICAGO","#989eba",0.704,0.041,276,1],["LP-355","PHILLY","#41486d",0.412,0.063,275,1],["LP-356","WASHINGTON","#403e5e",0.38,0.054,286,1],["LP-357","MIAMI","#d1d0c7",0.856,0.012,102,1],["LP-358","ORLANDO","#a7ada1",0.739,0.018,129,1],["LP-359","TAMPA","#86887a",0.621,0.021,114,1],["LP-360","JACKSONVILLE","#696961",0.518,0.012,107,1],["LP-361","KEY WEST","#494a44",0.406,0.01,115,1],["LP-362","FORT MYERS","#2e2a23",0.287,0.014,82,1],["LP-363","SEATTLE","#d1c3ba",0.826,0.02,55,1],["LP-364","PORTLAND","#a38881",0.65,0.035,35,1],["LP-365","LAS VEGAS","#7a615f",0.517,0.033,24,1],["LP-366","DETROIT","#503b3a",0.375,0.03,22,1],["LP-367","BALTIMORE","#33242a",0.281,0.025,353,1],["LP-368","INDIANAPOLIS","#7e88a9",0.631,0.051,272,1],["LP-370","MELBOURNE","#f7c7bc",0.869,0.057,33,1],["LP-371","SYDNEY","#ddaa9a",0.781,0.064,38,1],["LP-372","BRISBANE","#cf9583",0.721,0.075,38,1],["LP-373","CHRISTCHURCH","#b3847b",0.657,0.06,31,1],["LP-374","WELLINGTON","#8b554c",0.508,0.074,30,1],["LP-375","MOSCOW","#f49f8b",0.782,0.106,34,1],["LP-376","ST.PETERSBURG","#ef8a6e",0.736,0.13,36,1],["LP-377","KRASNODAR","#ec693f",0.675,0.172,38,1],["LP-378","DUBAI","#87c175",0.752,0.121,139,1],["LP-379","SAO PAULO","#1453a0",0.449,0.139,256,1],["LP-380","SANTIAGO","#e84890",0.647,0.205,357,1]];
+const PRICE = 4.40;
+const SVGNS = "http://www.w3.org/2000/svg";
+const PATTERNS = ["strisce","bolle","pois","cerchi","rombi","zig-zag"];
+const COLS = CATALOG.map(r => ({sku:r[0], name:r[1], hex:r[2], L:r[3], C:r[4], H:r[5], disp:!!r[6]}));
+const BY = new Map(COLS.map(c => [c.sku, c]));
+function col(sku){ return BY.get(sku) || {sku:String(sku || "?"), name:String(sku || "Colore sconosciuto"), hex:"#cccccc", L:.8, C:0, H:0, disp:false}; }
+function lab(c){ const h = c.H * Math.PI / 180; return [c.L, c.C * Math.cos(h), c.C * Math.sin(h)]; }
+function dE(a, b){ const x = lab(a), y = lab(b); return Math.hypot(x[0]-y[0], x[1]-y[1], x[2]-y[2]); }
+function hd(a, b){ const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); }
+function lum(hex){ const c = [1,3,5].map(i => parseInt(hex.slice(i, i+2), 16) / 255).map(x => x <= 0.04045 ? x/12.92 : Math.pow((x+0.055)/1.055, 2.4)); return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; }
+function ratio(a, b){ const x = lum(a), y = lum(b); return (Math.max(x,y) + 0.05) / (Math.min(x,y) + 0.05); }
+function fmt(r){ return r.toFixed(1).replace(".", ",") + ":1"; }
+function euro(n){ return n.toFixed(2).replace(".", ",") + " €"; }
+const FAMS = [
+  ["tutti","Tutti",null],["neutri","Bianchi, grigi, neri","#9a9a96"],["marroni","Marroni","#663e25"],["rossi","Rossi","#df0005"],["arancio","Arancio","#ed7004"],
+  ["gialli","Gialli","#ffd600"],["verdi","Verdi","#40b343"],["azzurri","Azzurri","#00b5f9"],["blu","Blu","#045cff"],["viola","Viola","#693e91"],["rosa","Rosa e fucsia","#f20085"]
+];
+function fam(c){
+  if (c.C < 0.035) return "neutri";
+  if (c.H >= 20 && c.H < 85 && c.L < 0.56 && c.C < 0.14) return "marroni";
+  const h = c.H;
+  if (h >= 15 && h < 42) return "rossi";
+  if (h >= 42 && h < 80) return "arancio";
+  if (h >= 80 && h < 118) return "gialli";
+  if (h >= 118 && h < 182) return "verdi";
+  if (h >= 182 && h < 245) return "azzurri";
+  if (h >= 245 && h < 278) return "blu";
+  if (h >= 278 && h < 328) return "viola";
+  return "rosa";
+}
+function famIndex(c){ return FAMS.findIndex(f => f[0] === fam(c)); }
+const HUEWORD = {rossi:"al rosso", arancio:"all'arancio", gialli:"al giallo", verdi:"al verde", azzurri:"all'azzurro", blu:"al blu", viola:"al viola", rosa:"al rosa", marroni:"al marrone", neutri:"al grigio"};
+function describe(cur, cand){
+  const p = [];
+  if (cand.L - cur.L > 0.02) p.push("più chiaro"); else if (cur.L - cand.L > 0.02) p.push("più scuro");
+  if (cand.C - cur.C > 0.015) p.push("più acceso"); else if (cur.C - cand.C > 0.015) p.push("più spento");
+  if (cur.C > 0.04 && cand.C > 0.04 && hd(cur.H, cand.H) > 8) p.push("tende " + HUEWORD[fam(cand)]);
+  return p.length ? p.join(", ") : "tinta leggermente diversa";
+}
+/* I lucidi (GLOSS) si scelgono solo a mano: finitura diversa. */
+function auto(x){ return x.disp && !/GLOSS/.test(x.name); }
+const MIN_DIFF = 0.045;
+
+/* ================= Ruoli ================= */
+const GROUPS = [
+  {key:"fill", label:"Fill-in", min:1, max:4, help:"i colori delle lettere"},
+  {key:"design", label:"Design", min:0, max:3, help:"tono su tono, dentro le lettere"},
+  {key:"outline", label:"Outline", min:1, max:2, help:"il bordo; il secondo è esterno"},
+  {key:"fondi", label:"Fondo", min:0, max:4, help:"dietro il pezzo"},
+  {key:"extra", label:"Extra", min:0, max:3, help:"luci, 3D, dettagli"}
+];
+const EXTRA_NAMES = ["Luci","3D","Dettagli"];
+function roleLabel(d, g, i){
+  if (g === "fill") return i === 0 ? "Dominante" : (i === 1 ? "Secondario" : "Fill " + (i + 1));
+  if (g === "design") return "Design " + (i + 1);
+  if (g === "outline") return i === 0 ? "Outline" : "Secondo outline (esterno)";
+  if (g === "fondi") return "Fondo " + (i + 1);
+  return (d.extra[i] && d.extra[i].ruolo) || EXTRA_NAMES[i] || "Extra";
+}
+function defaultQty(g, i){ return g === "fill" && i === 0 ? 3 : (g === "outline" && i === 0 ? 2 : 1); }
+const PLACEHOLDER = {fill:"LP-352", design:"LP-340", outline:"LP-361", fondi:"LP-357", extra:"LP-100"};
+
+/* ================= Stato ================= */
+let designs = [];
+let inventory = new Set();
+let view = {name:"home"};
+let canWrite = true, booted = false;
+const ui = {focus:new Map(), armed:new Set()};
+const statusEl = document.getElementById("status");
+function setStatus(s, text){ statusEl.dataset.s = s; statusEl.textContent = text; }
+function owns(sku){ return inventory.has(sku); }
+
+/* ================= Alternative ================= */
+function usedSkus(d){ const s = new Set(); GROUPS.forEach(g => d[g.key].forEach(x => { if (!x.vuoto) s.add(x.sku); })); return s; }
+function fillCols(d){ return d.fill.filter(x => !x.vuoto).map(x => col(x.sku)); }
+function nearList(cur, used, keepChroma){
+  const out = [];
+  for (const x of COLS){
+    if (!auto(x) || x.sku === cur.sku || used.has(x.sku)) continue;
+    const dd = dE(cur, x); if (dd < MIN_DIFF) continue;
+    let s = dd;
+    if (cur.C > 0.04 && x.C > 0.04) s += Math.max(0, hd(cur.H, x.H) - 25) / 180 * 0.3;
+    if (cur.C <= 0.04 && x.C > 0.04) s += 0.2;
+    if (keepChroma && x.C < cur.C - 0.015) s += 0.06;
+    out.push([s, x]);
+  }
+  return out.sort((a, b) => a[0] - b[0]).map(r => r[1]);
+}
+function designBase(d, i){ const f = d.fill.filter(x => !x.vuoto); return f.length ? col(f[i % f.length].sku) : col("LP-352"); }
+function designList(d, i, cur){
+  const base = designBase(d, i), used = usedSkus(d);
+  const side = cur ? (Math.sign(cur.L - base.L) || 1) : (base.L < 0.72 ? 1 : -1);
+  const ok = x => auto(x) && (!cur || x.sku !== cur.sku) && x.sku !== base.sku && !used.has(x.sku) && (base.C > 0.04 ? (x.C > 0.03 && hd(x.H, base.H) <= 25) : x.C < 0.05) && Math.abs(x.L - base.L) >= 0.05 && (!cur || dE(x, cur) >= MIN_DIFF);
+  const key = x => cur ? dE(cur, x) : Math.abs(Math.abs(x.L - base.L) - 0.14);
+  const same = COLS.filter(x => ok(x) && Math.sign(x.L - base.L) === side).sort((a, b) => key(a) - key(b));
+  const other = COLS.filter(x => ok(x) && Math.sign(x.L - base.L) !== side).sort((a, b) => key(a) - key(b));
+  return same.concat(other);
+}
+function minContrast(hex, fills){ return fills.length ? Math.min.apply(null, fills.map(f => ratio(hex, f.hex))) : 21; }
+function outlineList(d, cur, light){
+  const used = usedSkus(d), fills = fillCols(d);
+  if (light){
+    const o1 = col(d.outline[0].sku);
+    return COLS.filter(x => auto(x) && x.L > 0.82 && x.sku !== (cur && cur.sku) && !used.has(x.sku)).sort((a, b) => ratio(b.hex, o1.hex) - ratio(a.hex, o1.hex));
+  }
+  const dark = !cur || cur.L < 0.6;
+  const pool = COLS.filter(x => auto(x) && (!cur || x.sku !== cur.sku) && !used.has(x.sku) && (dark ? x.L < 0.5 : x.L > 0.7)).map(x => {
+    const mc = minContrast(x.hex, fills);
+    const pen = cur && cur.C > 0.04 && x.C > 0.04 ? hd(cur.H, x.H) / 180 * 1.2 : (cur && x.C <= 0.04 && cur.C > 0.04 ? 0.4 : 0);
+    return {x, mc, s: mc - pen};
+  });
+  const same = cur ? pool.filter(o => cur.C > 0.04 ? (o.x.C > 0.04 && hd(o.x.H, cur.H) <= 45) : o.x.C <= 0.06).sort((a, b) => b.mc - a.mc) : [];
+  const rest = pool.slice().sort((a, b) => b.s - a.s);
+  const now = cur ? minContrast(cur.hex, fills) : 0;
+  const first = same[0] && (same[0].mc >= 3 || same[0].mc >= now - 0.3) ? same[0] : rest[0];
+  if (!first) return [];
+  return [first.x].concat(rest.map(o => o.x).filter(x => x !== first.x));
+}
+function contrastFondoList(d){
+  const used = usedSkus(d), fills = fillCols(d), dom = fills[0] || col("LP-352");
+  return COLS.filter(x => auto(x) && !used.has(x.sku) && x.C >= 0.1 && fills.every(f => f.C < 0.04 || hd(x.H, f.H) >= 50)).map(x => [x.C * (0.35 + hd(x.H, dom.H) / 180), x]).sort((a, b) => b[0] - a[0]).map(r => r[1]);
+}
+/* tra le 6 alternative più adatte, se una ce l'hai già passa davanti */
+function ownedFirst(list, d){ if (!inventory.size || d.modo !== "possesso") return list; const o = list.slice(0, 6).find(x => owns(x.sku)); return o ? [o].concat(list.filter(x => x !== o)) : list; }
+function altFor(d, g, i){
+  const s = d[g][i];
+  if (s.alt && s.alt.sku && BY.has(s.alt.sku) && s.alt.sku !== s.sku) return {col: col(s.alt.sku), why: s.alt.why || "scelta da me"};
+  if (s.vuoto) return null;
+  const cur = col(s.sku), fills = fillCols(d);
+  let list, why;
+  if (g === "design"){
+    list = ownedFirst(designList(d, i, cur), d); const x = list[0]; const base = designBase(d, i);
+    return x && {col:x, why:(owns(x.sku) ? "ce l'hai già · " : "") + "anche lui tono su tono " + (x.L > base.L ? "più chiaro" : "più scuro") + " di " + base.name + "; rispetto all'attuale: " + describe(cur, x)};
+  }
+  if (g === "outline"){
+    list = ownedFirst(outlineList(d, cur, i > 0), d); const x = list[0]; if (!x) return null;
+    if (i > 0) return {col:x, why:(owns(x.sku) ? "ce l'hai già · " : "") + "stacca " + fmt(ratio(x.hex, col(d.outline[0].sku).hex)) + " dall'outline interno"};
+    const now = minContrast(cur.hex, fills), then = minContrast(x.hex, fills);
+    const cmp = then > now + 0.2 ? ", più netto dell'attuale" : (then < now - 0.2 ? ", un po' meno netto dell'attuale" : ", netto come l'attuale");
+    return {col:x, why:(owns(x.sku) ? "ce l'hai già · " : "") + "stacca almeno " + fmt(then) + " dalle lettere" + cmp};
+  }
+  list = ownedFirst(nearList(cur, usedSkus(d), g === "fondi"), d);
+  const x = list[0];
+  return x && {col:x, why:(owns(x.sku) ? "ce l'hai già · " : "") + "variante vicina di " + cur.name + ": " + describe(cur, x)};
+}
+
+/* ================= Proposta automatica ================= */
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function seedOf(str){ let h = 7; for (const ch of String(str)) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; }
+/* opts: {counts:{fill,design,outline,fondi,extra}, famiglia, owned:boolean, seed} → {slots, note} */
+function generate(opts){
+  const r = rng(opts.seed || 1);
+  const used = new Set();
+  const useOwned = opts.owned && inventory.size > 0;
+  const base = COLS.filter(auto);
+  const pools = useOwned ? [base.filter(x => owns(x.sku)), base] : [base];
+  let missing = 0;
+  /* per ogni livello di vincolo prova prima i tuoi colori, poi tutto il catalogo; i vincoli si allentano solo se serve */
+  function choose(tries, score, top){
+    for (const test of tries){
+      for (let p = 0; p < pools.length; p++){
+        const cand = pools[p].filter(x => !used.has(x.sku) && test(x));
+        if (cand.length){
+          cand.sort((a, b) => score(b) - score(a));
+          const pick = cand[Math.floor(r() * Math.min(top || 4, cand.length))];
+          used.add(pick.sku); if (useOwned && !owns(pick.sku)) missing++;
+          return pick;
+        }
+      }
+    }
+    const any = base.find(x => !used.has(x.sku)); used.add(any.sku); if (useOwned && !owns(any.sku)) missing++; return any;
+  }
+  const n = opts.counts;
+  const famWanted = opts.famiglia && opts.famiglia !== "tutti" ? opts.famiglia : null;
+  const fills = [], notes = {fill:[], design:[], outline:[], fondi:[], extra:[]};
+  const dom = choose([
+    x => (!famWanted || fam(x) === famWanted) && x.C >= 0.1 && x.L >= 0.58 && x.L <= 0.97,
+    x => (!famWanted || fam(x) === famWanted) && x.C >= 0.05 && x.L >= 0.5,
+    x => x.C >= 0.08 && x.L >= 0.55
+  ], x => x.C + r() * 0.08, 8);
+  fills.push(dom); notes.fill.push("il colore principale delle lettere");
+  for (let i = 1; i < n.fill; i++){
+    let x;
+    if (i === 1){
+      x = choose([y => y.C >= 0.09 && y.L >= 0.58 && hd(y.H, dom.H) >= 100 && Math.abs(y.L - dom.L) >= 0.04, y => y.C >= 0.06 && y.L >= 0.52 && hd(y.H, dom.H) >= 80, y => y.L >= 0.52], y => y.C + r() * 0.06, 5);
+      notes.fill.push(hd(x.H, dom.H) >= 80 ? "sfuma il fondo delle lettere, a contrasto col dominante" : "sfuma il fondo delle lettere");
+    } else {
+      const ref = i === 2 ? dom : fills[1];
+      x = choose([y => y.C >= 0.06 && y.L >= 0.58 && hd(y.H, ref.H) >= 15 && hd(y.H, ref.H) <= 50 && Math.abs(y.L - ref.L) >= 0.06, y => y.L >= 0.52 && hd(y.H, ref.H) <= 70, y => y.L >= 0.52], y => y.C + r() * 0.05, 4);
+      notes.fill.push(hd(x.H, ref.H) <= 70 ? "vicino a " + ref.name + ": fa da passaggio nella sfumatura" : "un terzo colore nella sfumatura");
+    }
+    fills.push(x);
+  }
+  const designs = [];
+  for (let j = 0; j < n.design; j++){
+    const b = fills[j % fills.length], lighter = b.L < 0.72, chroma = b.C > 0.04;
+    const x = choose([
+      y => (chroma ? (y.C >= Math.max(0.04, b.C * 0.5) && hd(y.H, b.H) <= 25) : y.C < 0.05) && (lighter ? y.L - b.L >= 0.06 : b.L - y.L >= 0.06) && Math.abs(y.L - b.L) <= 0.32,
+      y => (chroma ? (y.C >= 0.04 && hd(y.H, b.H) <= 30) : y.C < 0.06) && Math.abs(y.L - b.L) >= 0.05,
+      y => (chroma ? (y.C >= 0.03 && hd(y.H, b.H) <= 45) : y.C < 0.08) && Math.abs(y.L - b.L) >= 0.04
+    ], y => -Math.abs(Math.abs(y.L - b.L) - 0.14) + r() * 0.03, 3);
+    designs.push(x);
+    notes.design.push((chroma ? hd(x.H, b.H) <= 45 : x.C < 0.08) ? "tono su tono " + (x.L > b.L ? "più chiaro" : "più scuro") + " di " + b.name : "dentro le lettere, su " + b.name);
+  }
+  const outlines = [];
+  const o1 = choose([
+    y => y.L < 0.42 && y.C >= 0.05 && minContrast(y.hex, fills) >= 3.2,
+    y => y.L < 0.42 && minContrast(y.hex, fills) >= 3,
+    y => y.L < 0.45
+  ], y => minContrast(y.hex, fills) + (y.C >= 0.05 ? 0.6 : 0) + r() * 0.8, 4);
+  outlines.push(o1); notes.outline.push("stacca almeno " + fmt(minContrast(o1.hex, fills)) + " dalle lettere");
+  if (n.outline > 1){
+    const o2 = choose([y => y.L > 0.85 && ratio(y.hex, o1.hex) >= 7 && fills.every(f => dE(f, y) >= 0.06), y => y.L > 0.8], y => ratio(y.hex, o1.hex) + r(), 3);
+    outlines.push(o2); notes.outline.push("chiaro, gira intorno all'outline e stacca il pezzo dal fondo");
+  }
+  const fondi = [];
+  for (let k = 0; k < n.fondi; k++){
+    let x;
+    const tono = (k === 0 && n.fondi > 1) || (k === 0 && n.fondi === 1 && r() < 0.5);
+    if (tono){
+      const ref = fills[Math.floor(r() * fills.length)];
+      x = choose([
+        y => ref.C > 0.04 && y.C >= 0.03 && hd(y.H, ref.H) <= 25 && y.L - ref.L >= 0.12 && ratio(y.hex, o1.hex) >= 3,
+        y => ref.C > 0.04 && y.C >= 0.03 && hd(y.H, ref.H) <= 30 && Math.abs(y.L - ref.L) >= 0.12 && ratio(y.hex, o1.hex) >= 2.2,
+        y => y.L > 0.8
+      ], y => y.L + r() * 0.1, 4);
+      notes.fondi.push(ref.C > 0.04 && x.C >= 0.03 && hd(x.H, ref.H) <= 30 ? "a tono con " + ref.name + ", " + (x.L > ref.L ? "più chiaro" : "più scuro") + ": dietro le lettere fa leggere l'outline" : "chiaro: dietro le lettere fa leggere l'outline");
+    } else if (k <= 1){
+      x = choose([
+        y => y.C >= 0.15 && fills.every(f => f.C < 0.04 || hd(y.H, f.H) >= 70),
+        y => y.C >= 0.1 && fills.every(f => f.C < 0.04 || hd(y.H, f.H) >= 50),
+        y => y.C >= 0.08
+      ], y => y.C * (0.35 + hd(y.H, dom.H) / 180) + r() * 0.03, 4);
+      notes.fondi.push("a contrasto pieno, molto saturo: lontano dai colori delle lettere");
+    } else if (k === 2){
+      x = choose([y => y.L > 0.93, y => y.L > 0.85], y => y.L + r() * 0.02, 3);
+      notes.fondi.push("chiaro, per la fascia o i pois");
+    } else {
+      x = choose([y => y.C >= 0.12 && fills.every(f => hd(y.H, f.H) >= 50), y => y.C >= 0.08], y => y.C + r() * 0.04, 4);
+      notes.fondi.push("un secondo colore saturo per i dettagli del fondo");
+    }
+    fondi.push(x);
+  }
+  const extras = [];
+  for (let e = 0; e < n.extra; e++){
+    let x;
+    if (e === 0){ x = choose([y => y.L > 0.93, y => y.L > 0.85], y => y.L + r() * 0.02, 3); notes.extra.push("luci sulle lettere"); }
+    else if (e === 1){
+      const ref = fondi[1] || fondi[0] || dom;
+      x = choose([y => y.L >= 0.28 && y.L <= 0.5 && y.C >= 0.06 && hd(y.H, ref.H) <= 40, y => y.L >= 0.25 && y.L <= 0.55 && y.C >= 0.04], y => y.C + r() * 0.05, 4);
+      notes.extra.push(hd(x.H, ref.H) <= 40 && x.C >= 0.04 ? "3D: a tono con " + ref.name + ", lega il pezzo al fondo" : "3D: medio scuro, dà spessore alle lettere");
+    }
+    else { x = choose([y => y.C >= 0.15, y => y.C >= 0.1], y => y.C + r() * 0.05, 5); notes.extra.push("dettagli: stelline e schizzi"); }
+    extras.push(x);
+  }
+  const mk = (g, arr) => arr.map((x, i) => ({sku:x.sku, qty:defaultQty(g, i), note:notes[g][i], alt:null, da:"io", ruolo: g === "extra" ? EXTRA_NAMES[i] : undefined}));
+  const out = {fill:mk("fill", fills), design:mk("design", designs), outline:mk("outline", outlines), fondi:mk("fondi", fondi), extra:mk("extra", extras)};
+  const nf = fondi.length;
+  out.layout = nf >= 2 ? [1, 0, 2, 3].slice(0, Math.min(4, nf)) : [...Array(nf).keys()];
+  out.missing = missing;
+  return out;
+}
+
+/* ================= Dati ================= */
+function slotIn(v, g, i){
+  const o = v && typeof v === "object" ? v : {};
+  return {
+    sku: typeof o.sku === "string" ? o.sku : PLACEHOLDER[g], qty: Math.min(9, Math.max(1, parseInt(o.qty, 10) || defaultQty(g, i))),
+    note: typeof o.note === "string" ? o.note : "", alt: o.alt && typeof o.alt === "object" && o.alt.sku ? {sku:String(o.alt.sku), why:String(o.alt.why || "")} : null,
+    da: o.da === "io" ? "io" : "tu", ruolo: g === "extra" ? String(o.ruolo || EXTRA_NAMES[i] || "Extra").slice(0, 24) : undefined, vuoto: !!o.vuoto
+  };
+}
+function norm(id, d){
+  const x = {id, ordine: Number.isFinite(d.ordine) ? d.ordine : 999, nome: String(d.nome || "Senza nome").slice(0, 40), scritta: String(d.scritta || "LOOP").slice(0, 12),
+    modo: ["possesso","zero","manuale","chat"].includes(d.modo) ? d.modo : "chat", famiglia: String(d.famiglia || "tutti"),
+    pattern: PATTERNS.includes(d.pattern) ? d.pattern : "pois", brief: String(d.brief || ""), why: String(d.why || ""), modificata: !!d.modificata, seed: Number.isFinite(d.seed) ? d.seed : 1};
+  GROUPS.forEach(g => { const arr = Array.isArray(d[g.key]) ? d[g.key].slice(0, g.max) : []; x[g.key] = arr.map((v, i) => slotIn(v, g.key, i)); });
+  if (!x.fill.length) x.fill = [slotIn(null, "fill", 0)];
+  if (!x.outline.length) x.outline = [slotIn(null, "outline", 0)];
+  const n = Math.min(4, x.fondi.length), lay = Array.isArray(d.layout) ? d.layout.slice(0, n) : [];
+  x.layout = (lay.length === n && [...lay].sort().join() === [...Array(n).keys()].join()) ? lay : [...Array(n).keys()];
+  return x;
+}
+function serialize(x){
+  const slot = (s, g) => { const o = {sku:s.sku, qty:s.qty, da:s.da}; if (s.note) o.note = s.note; if (s.alt) o.alt = s.alt; if (g === "extra") o.ruolo = s.ruolo; if (s.vuoto) o.vuoto = true; return o; };
+  const o = {ordine:x.ordine, nome:x.nome, scritta:x.scritta, modo:x.modo, famiglia:x.famiglia, pattern:x.pattern, brief:x.brief, why:x.why, modificata:x.modificata, seed:x.seed, layout:x.layout};
+  GROUPS.forEach(g => { o[g.key] = x[g.key].map(s => slot(s, g.key)); });
+  return o;
+}
+function totalCans(d){ let n = 0; GROUPS.forEach(g => d[g.key].forEach(s => { if (!s.vuoto) n += s.qty; })); return n; }
+function listText(d){
+  const lines = [d.nome + " · «" + d.scritta + "» · Loop 400 ml"], tally = new Map();
+  GROUPS.forEach(g => d[g.key].forEach((s, i) => {
+    const label = roleLabel(d, g.key, i).toLowerCase();
+    if (s.vuoto){ lines.push("— " + label + ": da scegliere"); return; }
+    const x = col(s.sku); lines.push(s.qty + "× " + x.sku + " " + x.name + " (" + label + ")");
+    const t = tally.get(x.sku) || {name:x.name, q:0}; t.q += s.qty; tally.set(x.sku, t);
+  }));
+  const buy = [], have = [];
+  tally.forEach((t, sku) => (owns(sku) ? have : buy).push(t.q + "× " + sku + " " + t.name));
+  if (inventory.size){ lines.push("", "Da comprare:"); lines.push.apply(lines, buy.length ? buy : ["niente, hai già tutto"]); if (have.length){ lines.push("", "Ce l'hai già:"); lines.push.apply(lines, have); } }
+  else { lines.push("", "Da ordinare:"); lines.push.apply(lines, buy); }
+  lines.push("Totale " + totalCans(d) + " bombolette · " + euro(totalCans(d) * PRICE));
+  return lines.join("\n");
+}
+
+/* ================= Salvataggio (nel browser di questo dispositivo) ================= */
+/* combos.json nel repository: i disegni di partenza e quelli che aggiunge Claude.
+   localStorage: le tue modifiche, i disegni nuovi, quelli eliminati e i tuoi colori. */
+const LS_KEY = "formulatore-loop:v1";
+let base = {};
+function readLocal(){
+  try {
+    const v = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    return {designs: v.designs && typeof v.designs === "object" && !Array.isArray(v.designs) ? v.designs : {}, deleted: Array.isArray(v.deleted) ? v.deleted.map(String) : [], inventory: Array.isArray(v.inventory) ? v.inventory.map(String) : null};
+  } catch(e){ return {designs:{}, deleted:[], inventory:null}; }
+}
+let localData = readLocal();
+function writeLocal(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(localData)); setStatus("ok", "Salvato su questo dispositivo"); return true; }
+  catch(e){ setStatus("err", "Non salvato: il browser non lascia spazio (finestra anonima?)"); return false; }
+}
+function save(d){ localData.designs[d.id] = JSON.parse(JSON.stringify(serialize(d))); localData.deleted = localData.deleted.filter(x => x !== d.id); writeLocal(); }
+function saveInventory(){ localData.inventory = Array.from(inventory).sort(); writeLocal(); }
+function mutate(d, fn){ fn(d); d.modificata = true; save(d); render(); }
+function removeDesign(d){
+  designs = designs.filter(x => x.id !== d.id);
+  delete localData.designs[d.id];
+  if (base[d.id] && !localData.deleted.includes(d.id)) localData.deleted.push(d.id);
+  writeLocal(); go({name:"home"}); toast("Disegno eliminato");
+}
+function rebuild(){
+  const all = Object.assign({}, base, localData.designs);
+  designs = Object.keys(all).filter(id => !localData.deleted.includes(id) && all[id] && typeof all[id] === "object").map(id => norm(id, all[id])).sort((a, b) => a.ordine - b.ordine);
+}
+function exportData(){
+  const out = {app:"formulatore-loop", versione:1, esportato:new Date().toISOString().slice(0, 10), designs:{}, inventario:Array.from(inventory).sort(), eliminati:localData.deleted};
+  designs.forEach(d => { out.designs[d.id] = serialize(d); });
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "formulatore-loop-" + out.esportato + ".json";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("File esportato: aprilo con «Importa» sull'altro dispositivo");
+}
+const importInput = document.createElement("input");
+importInput.type = "file"; importInput.accept = "application/json,.json"; importInput.hidden = true;
+document.body.appendChild(importInput);
+importInput.addEventListener("change", async () => {
+  const f = importInput.files && importInput.files[0];
+  importInput.value = "";
+  if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (!j || j.app !== "formulatore-loop" || !j.designs || typeof j.designs !== "object") throw new Error("formato");
+    let n = 0;
+    Object.keys(j.designs).forEach(id => { const v = j.designs[id]; if (v && typeof v === "object" && /^[A-Za-z0-9_-]{1,40}$/.test(id)){ localData.designs[id] = v; n++; } });
+    localData.deleted = localData.deleted.filter(id => !(id in j.designs));
+    if (Array.isArray(j.inventario)) j.inventario.forEach(x => { if (BY.has(String(x))) inventory.add(String(x)); });
+    localData.inventory = Array.from(inventory).sort();
+    writeLocal(); rebuild(); render();
+    toast(n + (n === 1 ? " disegno importato" : " disegni importati"));
+  } catch(e){ setStatus("err", "File non valido: usa un file esportato dal Formulatore"); }
+});
+function dataBox(parent){
+  const n = el("div", {class:"notice"}, parent);
+  el("span", {text:"Disegni e colori si salvano nel browser di questo dispositivo. Per averli anche su un altro: «Esporta» qui e «Importa» là."}, n);
+  const ex = el("button", {class:"btn sm", type:"button", text:"Esporta"}, n); ex.addEventListener("click", exportData);
+  const im = el("button", {class:"btn sm", type:"button", text:"Importa"}, n); im.addEventListener("click", () => importInput.click());
+}
+function newId(){ return "d" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+function nextOrder(){ return designs.reduce((m, x) => Math.max(m, x.ordine), 0) + 1; }
+
+/* ================= Disegno ================= */
+function el(tag, attrs, parent, ns){
+  const n = ns ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
+  if (attrs) for (const k in attrs){ if (attrs[k] === undefined || attrs[k] === null) continue; if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function s(tag, attrs, parent){ return el(tag, attrs, parent, true); }
+let uidN = 0;
+function patternFor(defs, id, kind, colors){
+  const p = s("pattern", {id, patternUnits:"userSpaceOnUse"}, defs);
+  const set = (w, h, rot) => { p.setAttribute("width", w); p.setAttribute("height", h); if (rot) p.setAttribute("patternTransform", "rotate(" + rot + ")"); };
+  const c = k => colors[k % colors.length];
+  if (kind === "strisce"){ set(52, 52, 35); s("rect", {x:0, y:0, width:12, height:52, fill:c(0)}, p); s("rect", {x:26, y:0, width:12, height:52, fill:c(1)}, p); }
+  else if (kind === "bolle"){ set(70, 70); [[16,16,11],[48,42,7],[28,56,4],[60,12,5]].forEach((q, k) => s("circle", {cx:q[0], cy:q[1], r:q[2], fill:c(k)}, p)); }
+  else if (kind === "zig-zag"){ set(44, 44); s("path", {d:"M-2 16 L11 5 L22 16 L33 5 L46 16", fill:"none", stroke:c(0), "stroke-width":5, "stroke-linejoin":"round"}, p); s("path", {d:"M-2 38 L11 27 L22 38 L33 27 L46 38", fill:"none", stroke:c(1), "stroke-width":5, "stroke-linejoin":"round"}, p); }
+  else if (kind === "rombi"){ set(68, 34); s("path", {d:"M17 3 L29 17 L17 31 L5 17 Z", fill:c(0)}, p); s("path", {d:"M51 3 L63 17 L51 31 L39 17 Z", fill:c(1)}, p); }
+  else if (kind === "cerchi"){ set(92, 46); s("circle", {cx:23, cy:23, r:13, fill:"none", stroke:c(0), "stroke-width":5}, p); s("circle", {cx:69, cy:23, r:13, fill:"none", stroke:c(1), "stroke-width":5}, p); }
+  else { set(44, 22); s("circle", {cx:11, cy:11, r:4.2, fill:c(0)}, p); s("circle", {cx:33, cy:11, r:4.2, fill:c(1)}, p); }
+}
+function star(cx, cy, r){ const q = r * 0.24; return "M" + cx + "," + (cy - r) + " L" + (cx + q) + "," + (cy - q) + " L" + (cx + r) + "," + cy + " L" + (cx + q) + "," + (cy + q) + " L" + cx + "," + (cy + r) + " L" + (cx - q) + "," + (cy + q) + " L" + (cx - r) + "," + cy + " L" + (cx - q) + "," + (cy - q) + " Z"; }
+/* La parte dipinta, piatta: fondi, pezzo ed extra su un rettangolo W × H */
+function paintSVG(d, W, H){
+  const uid = "u" + (++uidN);
+  const svg = s("svg", {viewBox:"0 0 " + W + " " + H, width:W, height:H, overflow:"hidden", class:"paint"});
+  const defs = s("defs", null, svg);
+  const A = {x:0, y:0, w:W, h:H};
+  const fills = d.fill.map(x => col(x.sku).hex), des = d.design.map(x => col(x.sku).hex);
+  const outs = d.outline.map(x => col(x.sku).hex), fondi = d.fondi.map(x => col(x.sku).hex), ex = d.extra.map(x => col(x.sku).hex);
+  const gr = s("linearGradient", {id:"g" + uid, x1:0, y1:0, x2:0, y2:1}, defs);
+  if (fills.length === 1) s("stop", {offset:"0", "stop-color":fills[0]}, gr);
+  else { s("stop", {offset:"0", "stop-color":fills[0]}, gr); s("stop", {offset:"0.42", "stop-color":fills[0]}, gr); fills.slice(1).forEach((h, k) => s("stop", {offset:(0.42 + 0.42 * (k + 1) / (fills.length - 1)).toFixed(3), "stop-color":h}, gr)); s("stop", {offset:"1", "stop-color":fills[fills.length - 1]}, gr); }
+  if (des.length) patternFor(defs, "p" + uid, d.pattern, des);
+  const r = rng(seedOf(d.id || d.scritta));
+  const field = s("rect", {x:0, y:0, width:W, height:H});
+  const cloud = s("g");
+  const nc = Math.max(8, Math.round(W / H * 4));
+  for (let k = 0; k < nc; k++) s("circle", {cx:(W * (0.1 + r() * 0.8)).toFixed(1), cy:(H * (0.32 + r() * 0.36)).toFixed(1), r:(H * (0.2 + r() * 0.2)).toFixed(1)}, cloud);
+  const band = s("path", {d:`M0,${H * 0.78} L${W},${H * 0.12} L${W},${H * 0.42} L0,${H * 1.08} Z`});
+  const dots = s("g");
+  for (let k = 0; k < 18; k++){ const left = r() < 0.5; s("circle", {cx:(W * (left ? r() * 0.12 : 0.88 + r() * 0.12)).toFixed(1), cy:(H * r()).toFixed(1), r:(Math.min(H, 120) * (0.04 + r() * 0.08)).toFixed(1)}, dots); }
+  const shapes = [field, cloud, band, dots];
+  [0, 2, 3, 1].forEach(slot => svg.appendChild(shapes[slot]));
+  shapes.forEach((sh, slot) => { const idx = d.layout[slot]; if (idx === undefined || !fondi[idx]){ sh.setAttribute("display", "none"); return; } sh.setAttribute("fill", fondi[idx]); sh.setAttribute("class", "ly"); sh.setAttribute("data-k", "fondi" + idx); });
+  const piece = s("g", {class:"piece"}, svg);
+  const tilt = s("g", {transform:`rotate(-3 ${W / 2} ${H / 2})`}, piece);
+  const font = {"text-anchor":"middle", "font-family":"'Bowlby One', Impact, 'Arial Black', sans-serif", "letter-spacing":"-1"};
+  const word = (d.scritta || "LOOP").toUpperCase();
+  const T = {};
+  if (outs[1]) T.o2 = s("text", Object.assign({class:"ly", "data-k":"outline1", fill:outs[1], stroke:outs[1], "stroke-linejoin":"round", "paint-order":"stroke"}, font), tilt);
+  if (ex[1]) T.d3 = s("text", Object.assign({class:"ly", "data-k":"extra1", fill:ex[1], stroke:ex[1], "stroke-linejoin":"round", "paint-order":"stroke"}, font), tilt);
+  T.o1 = s("text", Object.assign({class:"ly", "data-k":"outline0", fill:outs[0], stroke:outs[0], "stroke-linejoin":"round", "paint-order":"stroke"}, font), tilt);
+  T.f = s("text", Object.assign({class:"ly", "data-k":"fill", fill:"url(#g" + uid + ")"}, font), tilt);
+  if (des.length) T.p = s("text", Object.assign({class:"ly", "data-k":"design", fill:"url(#p" + uid + ")", opacity:".9"}, font), tilt);
+  const lights = ex[0] ? s("g", {class:"ly", "data-k":"extra0", fill:ex[0]}, tilt) : null;
+  const sparks = ex[2] ? s("g", {class:"ly", "data-k":"extra2", fill:ex[2]}, svg) : null;
+  Object.values(T).forEach(n => { n.textContent = word; });
+  svg._fit = () => {
+    let fs = Math.min(H * 0.8 / 0.74, 700);
+    T.f.setAttribute("font-size", fs);
+    let w = 0; try { w = T.f.getComputedTextLength(); } catch(e) { w = 0; }
+    if (!w) w = word.length * fs * 0.8;
+    const pad = fs * (outs[1] ? 0.5 : 0.3), maxW = W * 0.9;
+    if (w + pad > maxW){ const k = maxW / (w + pad); fs *= k; w *= k; }
+    const cx = W / 2, y = H / 2 + fs * 0.36, o1w = fs * 0.15;
+    Object.values(T).forEach(n => { n.setAttribute("font-size", fs.toFixed(1)); n.setAttribute("x", cx.toFixed(1)); n.setAttribute("y", y.toFixed(1)); });
+    T.o1.setAttribute("stroke-width", o1w.toFixed(1));
+    if (T.o2) T.o2.setAttribute("stroke-width", (o1w * 2.1).toFixed(1));
+    if (T.d3){ T.d3.setAttribute("stroke-width", o1w.toFixed(1)); T.d3.setAttribute("x", (cx + fs * 0.07).toFixed(1)); T.d3.setAttribute("y", (y + fs * 0.07).toFixed(1)); }
+    const bx = cx - w / 2, by = y - fs * 0.72, bh = fs * 0.72;
+    if (lights){ lights.textContent = ""; [[0.1, 0.22, 0.09], [0.42, 0.16, 0.07], [0.78, 0.26, 0.08]].forEach(([fx, fy, fr]) => s("path", {d:star(+(bx + w * fx).toFixed(1), +(by + bh * fy).toFixed(1), +(fs * fr).toFixed(1))}, lights)); }
+    if (sparks){ sparks.textContent = ""; [[0.05, 0.18], [0.95, 0.2], [0.07, 0.82], [0.93, 0.84], [0.5, 0.08]].forEach(([fx, fy]) => s("path", {d:star(+(W * fx).toFixed(1), +(H * fy).toFixed(1), +(Math.min(H, 160) * 0.08).toFixed(1))}, sparks)); }
+  };
+  svg._piece = piece;
+  return svg;
+}
+const liveArts = new Set();
+/* Il pezzo su uno sfondo in tinta unita.
+   Il primo fondo riempie tutta l'anteprima, gli altri fanno nuvola, fascia e pois; senza fondi lo sfondo è neutro. */
+function mountArt(container, d){
+  const root = s("svg", {viewBox:"0 0 1200 360", role:"img", "aria-label":"Anteprima di «" + d.scritta + "» su sfondo in tinta unita"});
+  s("rect", {x:0, y:0, width:1200, height:360, fill:"#e9e9e5"}, root);
+  const paint = paintSVG(d, 1200, 360);
+  root.appendChild(paint);
+  container.appendChild(root);
+  const h = {paint, host:container};
+  liveArts.add(h);
+  return h;
+}
+function fitAll(animate){
+  liveArts.forEach(h => {
+    if (h.host.isConnected === false){ liveArts.delete(h); return; }
+    if (h.paint._fit) h.paint._fit();
+    if (animate && h.paint._piece){ const p = h.paint._piece; p.classList.remove("pop"); void p.getBoundingClientRect(); p.classList.add("pop"); }
+  });
+}
+function focusArt(h, key, on){
+  if (!h || !h.host) return;
+  h.host.classList.toggle("focusing", !!on);
+  h.paint.querySelectorAll(".ly").forEach(n => { const k = n.getAttribute("data-k"); n.classList.toggle("on", !!on && (k === key || (key.indexOf("fill") === 0 && k === "fill") || (key.indexOf("design") === 0 && k === "design"))); });
+}
+
+/* ================= Viste ================= */
+const viewEl = document.getElementById("view");
+function go(v){ view = v; ui.focus.clear(); render(); try { window.scrollTo(0, 0); } catch(e) {} }
+function render(){
+  liveArts.clear();
+  viewEl.textContent = "";
+  document.getElementById("go-new").style.visibility = canWrite ? "visible" : "hidden";
+  if (view.name === "wizard") renderWizard();
+  else if (view.name === "editor"){ const d = designs.find(x => x.id === view.id); if (d) renderEditor(d); else { view = {name:"home"}; renderHome(); } }
+  else if (view.name === "inv") renderInventory();
+  else renderHome();
+  fitAll(false);
+}
+function can(hex, todo){ const x = document.createElement("span"); x.className = "can" + (todo ? " todo" : ""); if (!todo) x.style.setProperty("--c", hex); return x; }
+function lineup(parent, d){
+  const lu = el("div", {class:"lineup", "aria-label":"Le bombolette"}, parent);
+  GROUPS.forEach((g, gi) => { if (!d[g.key].length) return; if (gi) el("span", {class:"sep"}, lu); d[g.key].forEach(sl => { for (let n = 0; n < sl.qty; n++) lu.appendChild(can(col(sl.sku).hex, sl.vuoto)); }); });
+  return lu;
+}
+function canvasBox(parent){ return el("div", {class:"canvas"}, parent); }
+
+/* ---- I tuoi disegni ---- */
+function renderHome(){
+  const h = el("div", {class:"homehead"}, viewEl);
+  const t = el("div", {class:"q"}, h);
+  el("h2", {text:"I tuoi disegni"}, t);
+  el("p", {class:"lede", text:"Apri un disegno per vedere i colori, le alternative e cambiarli. Con «Nuovo disegno» scegli nome e schema colori, e il formulatore compone il pezzo."}, t);
+  if (canWrite){ const b = el("button", {class:"btn primary big", type:"button", text:"+ Nuovo disegno"}, h); b.addEventListener("click", startWizard); }
+  if (booted) dataBox(viewEl);
+  if (!designs.length){
+    const e = el("div", {class:"empty"}, viewEl);
+    if (!booted){ el("b", {text:"Carico i tuoi disegni…"}, e); }
+    else { el("b", {text:"Nessun disegno ancora"}, e); el("span", {text: canWrite ? "Crea il primo con «+ Nuovo disegno», oppure chiedimi una combo in chat: la aggiungo qui." : "Quando ne verranno aggiunti, li vedrai qui."}, e); }
+    return;
+  }
+  const grid = el("div", {class:"grid"}, viewEl);
+  designs.forEach((d, i) => {
+    const c = el("article", {class:"dcard"}, grid);
+    const open = () => go({name:"editor", id:d.id});
+    const cv = canvasBox(c); mountArt(cv, d);
+    cv.addEventListener("click", open); cv.style.cursor = "pointer";
+    const m = el("div", {class:"dmeta"}, c);
+    const tt = el("div", null, m);
+    el("h3", {text:d.nome}, tt);
+    el("p", {text:"«" + d.scritta + "» · " + totalCans(d) + " bombolette · " + euro(totalCans(d) * PRICE)}, tt);
+    const b = el("button", {class:"btn", type:"button", text:"Apri"}, m); b.addEventListener("click", open);
+    lineup(c, d);
+  });
+}
+
+/* ---- Procedura guidata ---- */
+let wz = null;
+const DEMO = {fill:[{sku:"LP-276"},{sku:"LP-161"}], design:[{sku:"LP-106"}], outline:[{sku:"LP-194"}], fondi:[{sku:"LP-100"},{sku:"LP-203"}], extra:[{sku:"LP-100"}], layout:[1,0]};
+function demoDesign(scritta){ return norm("demo", Object.assign({nome:"Anteprima", scritta:scritta || "LOOP", pattern:"strisce"}, JSON.parse(JSON.stringify(DEMO)))); }
+function startWizard(){ wz = {step:1, scritta:"", nome:"", modo:null, counts:{fill:2, design:1, outline:1, fondi:2, extra:1}, famiglia:"tutti"}; go({name:"wizard"}); }
+const STEPS = ["Nome","Partenza","Schema colori"];
+function renderWizard(){
+  if (!wz) startWizard();
+  const w = el("section", {class:"wz", "aria-labelledby":"wz-h"}, viewEl);
+  const st = el("ol", {class:"steps", "aria-label":"Passi"}, w);
+  STEPS.forEach((n, i) => { const li = el("li", {text:(i + 1) + " · " + n}, st); if (i + 1 === wz.step) li.setAttribute("aria-current", "step"); else if (i + 1 < wz.step) li.className = "done"; });
+  const body = el("div", {class:"q"}, w);
+  const nav = el("div", {class:"wznav"}, w);
+  const back = el("button", {class:"btn", type:"button", text: wz.step === 1 ? "Annulla" : "Indietro"}, nav);
+  back.addEventListener("click", () => { if (wz.step === 1){ wz = null; go({name:"home"}); } else { wz.step--; render(); } });
+  const next = el("button", {class:"btn primary big", type:"button"}, nav);
+
+  if (wz.step === 1){
+    el("h2", {id:"wz-h", text:"Che nome vuoi vedere?"}, body);
+    el("p", {text:"La scritta che vuoi dipingere: la vedi subito qui sotto."}, body);
+    const inp = el("input", {class:"bigin", id:"wz-scritta", type:"text", maxlength:"12", autocomplete:"off", spellcheck:"false", placeholder:"LOOP", "aria-label":"Scritta da dipingere"}, body);
+    inp.value = wz.scritta;
+    const cv = canvasBox(body);
+    let svg = mountArt(cv, demoDesign(wz.scritta || "LOOP"));
+    let tmr;
+    inp.addEventListener("input", () => { wz.scritta = inp.value.replace(/\s+/g, " ").slice(0, 12); next.disabled = !wz.scritta.trim(); clearTimeout(tmr); tmr = setTimeout(() => { liveArts.delete(svg); cv.textContent = ""; svg = mountArt(cv, demoDesign(wz.scritta.trim() || "LOOP")); fitAll(true); }, 160); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && wz.scritta.trim()) next.click(); });
+    next.textContent = "Avanti: da dove partiamo";
+    next.disabled = !wz.scritta.trim();
+    next.addEventListener("click", () => { wz.scritta = wz.scritta.trim(); wz.step = 2; render(); });
+    setTimeout(() => { try { inp.focus(); } catch(e) {} }, 30);
+  }
+  else if (wz.step === 2){
+    el("h2", {id:"wz-h", text:"Da dove partiamo con i colori?"}, body);
+    const oc = el("div", {class:"ocards"}, body);
+    const opts = [
+      ["possesso", "Con i colori che ho", "Uso prima le bombolette che hai già. Quello che manca te lo segno come da comprare."],
+      ["zero", "Creala tu da zero per me", "Il formulatore propone tutti i colori dal catalogo Loop. Poi cambi quello che vuoi."],
+      ["manuale", "La creo io a mano", "Scegli ogni colore tu. Per ognuno trovi comunque un colore consigliato."]
+    ];
+    opts.forEach(([k, t, d]) => {
+      const b = el("button", {class:"ocard", type:"button", "aria-pressed": wz.modo === k ? "true" : "false"}, oc);
+      el("b", {text:t}, b); el("span", {text:d}, b);
+      b.addEventListener("click", () => { wz.modo = k; render(); });
+    });
+    if (wz.modo === "possesso"){
+      const n = el("div", {class:"notice"}, body);
+      el("span", {text: inventory.size ? "Hai segnato " + inventory.size + " colori." + (inventory.size < 6 ? " Sono pochi: quello che manca lo prendo dal catalogo." : "") : "Non hai ancora segnato i colori che hai."}, n);
+      const bi = el("button", {class:"btn sm", type:"button", text: inventory.size ? "Aggiorna i miei colori" : "Segna i colori che hai"}, n);
+      bi.addEventListener("click", () => go({name:"inv", back:"wizard"}));
+    }
+    next.textContent = "Avanti: lo schema colori";
+    next.disabled = !wz.modo;
+    next.addEventListener("click", () => { wz.step = 3; render(); });
+  }
+  else {
+    el("h2", {id:"wz-h", text:"Il tuo schema colori"}, body);
+    el("p", {text:"Quanti colori vuoi per ogni parte. Il fill-in parte da 3 bombolette per il dominante; gli altri colori sono 1 bomboletta l'uno, e poi puoi cambiare le quantità."}, body);
+    const sc = el("div", {class:"scheme"}, body);
+    GROUPS.forEach(g => {
+      const c = el("div", {class:"scard"}, sc);
+      el("b", {text:g.label}, c); el("span", {text:g.help}, c);
+      const stp = el("div", {class:"stepper"}, c);
+      const minus = el("button", {type:"button", "aria-label":"Un colore in meno per " + g.label, text:"−"}, stp);
+      const out = el("output", {text:String(wz.counts[g.key]), "aria-live":"polite"}, stp);
+      const plus = el("button", {type:"button", "aria-label":"Un colore in più per " + g.label, text:"+"}, stp);
+      const upd = () => { out.textContent = String(wz.counts[g.key]); minus.disabled = wz.counts[g.key] <= g.min; plus.disabled = wz.counts[g.key] >= g.max; };
+      minus.addEventListener("click", () => { if (wz.counts[g.key] > g.min){ wz.counts[g.key]--; upd(); } });
+      plus.addEventListener("click", () => { if (wz.counts[g.key] < g.max){ wz.counts[g.key]++; upd(); } });
+      upd();
+    });
+    if (wz.modo !== "manuale"){
+      el("b", {text:"Colore di partenza"}, body);
+      el("p", {text:"Da che famiglia vuoi partire per il dominante?"}, body);
+      const ch = el("div", {class:"chips", role:"group", "aria-label":"Colore di partenza"}, body);
+      FAMS.filter(f => f[0] !== "neutri").forEach(([k, label, dot]) => {
+        const b = el("button", {type:"button", "aria-pressed": wz.famiglia === k ? "true" : "false"}, ch);
+        if (dot){ const i = el("i", null, b); i.style.background = dot; }
+        b.appendChild(document.createTextNode(k === "tutti" ? "Sorprendimi" : label));
+        b.addEventListener("click", () => { wz.famiglia = k; ch.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); });
+      });
+    }
+    el("p", {text:"Nome del disegno (facoltativo)"}, body);
+    const ni = el("input", {class:"txtin", id:"wz-nome", type:"text", maxlength:"40", placeholder:wz.scritta}, body);
+    ni.value = wz.nome;
+    ni.addEventListener("input", () => { wz.nome = ni.value; });
+    next.textContent = "Componi il disegno";
+    next.disabled = !canWrite;
+    next.addEventListener("click", composeFromWizard);
+  }
+}
+function composeFromWizard(){
+  const seed = Math.floor(Math.random() * 1e9);
+  const g = generate({counts:wz.counts, famiglia:wz.famiglia, owned: wz.modo === "possesso", seed});
+  const d = norm(newId(), {ordine:nextOrder(), nome:(wz.nome || "").trim() || wz.scritta, scritta:wz.scritta, modo:wz.modo, famiglia:wz.famiglia, pattern:PATTERNS[seed % PATTERNS.length], seed, layout:g.layout,
+    fill:g.fill, design:g.design, outline:g.outline, fondi:g.fondi, extra:g.extra});
+  if (wz.modo === "manuale"){
+    GROUPS.forEach(gr => d[gr.key].forEach((sl, i) => { sl.alt = {sku:sl.sku, why:"ti consiglio questo: " + (sl.note || "")}; sl.sku = PLACEHOLDER[gr.key]; sl.vuoto = true; sl.note = ""; sl.da = "tu"; }));
+  }
+  d.modificata = false;
+  designs.push(d); save(d);
+  wz = null;
+  go({name:"editor", id:d.id});
+  if (d.modo === "possesso" && g.missing) toast(g.missing + " colori non li hai: li trovi segnati «da comprare»");
+  else toast(d.modo === "manuale" ? "Tocca «Cambia» o «Usa» su ogni colore" : "Disegno composto");
+  fitAll(true);
+}
+
+/* ---- Disegno aperto ---- */
+function renderEditor(d){
+  const ed = el("section", {class:"ed", "aria-label":d.nome}, viewEl);
+  const top = el("div", {class:"edtop"}, ed);
+  const tt = el("div", {class:"q"}, top);
+  const bk = el("button", {class:"btn sm", type:"button", text:"← I tuoi disegni"}, tt);
+  bk.addEventListener("click", () => go({name:"home"}));
+  el("h2", {text:d.nome}, tt);
+  const meta = {possesso:"partito dai tuoi colori", zero:"composto dal formulatore", manuale:"creato a mano", chat:"creato in chat con Claude"}[d.modo];
+  el("p", {class:"lede", text:"«" + d.scritta + "» · " + meta}, tt);
+  const tb = el("div", {class:"row"}, top);
+  const cl = el("button", {class:"btn", type:"button", text:"Copia lista"}, tb);
+  cl.addEventListener("click", () => copy(listText(d), "Lista copiata"));
+  if (canWrite && d.modo !== "manuale" && d.modo !== "chat"){
+    const again = el("button", {class:"btn" + (ui.armed.has("re" + d.id) ? " danger armed" : ""), type:"button", text: ui.armed.has("re" + d.id) ? "Tocca di nuovo: rifà tutti i colori" : "Proponimene un'altra"}, tb);
+    again.addEventListener("click", () => {
+      if (d.modificata && !ui.armed.has("re" + d.id)){ ui.armed.add("re" + d.id); render(); setTimeout(() => { if (ui.armed.delete("re" + d.id)) render(); }, 5000); return; }
+      ui.armed.delete("re" + d.id);
+      const counts = {}; GROUPS.forEach(g => { counts[g.key] = d[g.key].length; });
+      const seed = Math.floor(Math.random() * 1e9);
+      const g = generate({counts, famiglia:d.famiglia, owned: d.modo === "possesso", seed});
+      GROUPS.forEach(gr => { d[gr.key] = g[gr.key].map((sl, i) => slotIn(sl, gr.key, i)); });
+      d.layout = g.layout; d.seed = seed; d.pattern = PATTERNS[seed % PATTERNS.length]; d.modificata = false; d.why = "";
+      save(d); render(); fitAll(true); toast("Nuova proposta");
+    });
+  }
+
+  if (canWrite){
+    const f = el("div", {class:"edfields"}, ed);
+    const fld = (label, id, node) => { const w = el("div", {class:"field"}, f); el("label", {for:id, text:label}, w); w.appendChild(node); return node; };
+    const sc = fld("Scritta", "ed-scritta", el("input", {id:"ed-scritta", type:"text", maxlength:"12", autocomplete:"off", spellcheck:"false"}));
+    sc.value = d.scritta;
+    sc.addEventListener("change", () => { const v = sc.value.trim().slice(0, 12); if (v && v !== d.scritta) mutate(d, () => { d.scritta = v; }); });
+    const nm = fld("Nome del disegno", "ed-nome", el("input", {id:"ed-nome", type:"text", maxlength:"40"}));
+    nm.value = d.nome;
+    nm.addEventListener("change", () => { const v = nm.value.trim().slice(0, 40); if (v && v !== d.nome) mutate(d, () => { d.nome = v; }); });
+    const pt = fld("Disegno del design", "ed-pat", el("select", {id:"ed-pat"}));
+    PATTERNS.forEach(p => { const o = el("option", {value:p, text:p}, pt); if (p === d.pattern) o.selected = true; });
+    pt.addEventListener("change", () => mutate(d, () => { d.pattern = pt.value; }));
+  }
+
+  const bodyEl = el("div", {class:"edbody"}, ed);
+  const artBox = el("div", {class:"edart"}, bodyEl);
+  const cv = canvasBox(artBox);
+  const svg = mountArt(cv, d);
+  if (ui.focus.get(d.id)) focusArt(svg, ui.focus.get(d.id), true);
+  const ar = el("div", {class:"row"}, artBox);
+  if (canWrite && d.fondi.length > 1){ const rot = el("button", {class:"btn sm", type:"button", text:"Ruota i fondi"}, ar); rot.addEventListener("click", () => { d.layout = d.layout.slice(1).concat(d.layout[0]); save(d); render(); }); }
+  el("span", {class:"cost", text: totalCans(d) + " bombolette · " + euro(totalCans(d) * PRICE)}, ar);
+  lineup(artBox, d);
+  if (d.brief){ const br = el("p", {class:"brief"}, artBox); el("b", {text:"Mi hai chiesto: "}, br); br.appendChild(document.createTextNode(d.brief)); }
+  if (d.why){ const p = el("p", {class:"comment"}, artBox); el("small", {text: d.modificata ? "Il mio commento (scritto prima delle tue modifiche)" : "Il mio commento"}, p); p.appendChild(document.createTextNode(d.why)); }
+  if (canWrite){
+    const danger = el("div", {class:"row"}, artBox);
+    const dup = el("button", {class:"btn sm", type:"button", text:"Duplica"}, danger);
+    dup.addEventListener("click", () => { const c = norm(newId(), serialize(d)); c.nome = (d.nome + " (copia)").slice(0, 40); c.ordine = nextOrder(); designs.push(c); save(c); go({name:"editor", id:c.id}); toast("Copia creata"); });
+    const del = el("button", {class:"btn sm danger" + (ui.armed.has(d.id) ? " armed" : ""), type:"button", text: ui.armed.has(d.id) ? "Tocca di nuovo per eliminare" : "Elimina disegno"}, danger);
+    del.addEventListener("click", () => { if (ui.armed.has(d.id)){ ui.armed.delete(d.id); removeDesign(d); } else { ui.armed.add(d.id); render(); setTimeout(() => { if (ui.armed.delete(d.id)) render(); }, 5000); } });
+  }
+
+  const groupsEl = el("div", {class:"groups"}, bodyEl);
+  GROUPS.forEach(g => {
+    const box = el("div", {class:"grp"}, groupsEl);
+    const head = el("div", {class:"grphead"}, box);
+    el("b", {text:g.label}, head);
+    const hr = el("div", {class:"row"}, head);
+    el("span", {text: d[g.key].filter(x => !x.vuoto).reduce((n, x) => n + x.qty, 0) + " bombolette"}, hr);
+    if (canWrite && d[g.key].length < g.max){ const add = el("button", {class:"btn sm", type:"button", text:"+ Aggiungi"}, hr); add.addEventListener("click", () => openPicker(d, {g:g.key, add:true}, g.label)); }
+    if (!d[g.key].length) el("p", {class:"note", text:"Nessun colore. " + (canWrite ? "Con «+ Aggiungi» ne metti uno." : "")}, box);
+    d[g.key].forEach((sl, i) => swatchRow(box, d, g, i, svg));
+  });
+}
+function swatchRow(parent, d, g, i, svg){
+  const sl = d[g.key][i], x = col(sl.sku), key = g.key + i;
+  const row = el("div", {class:"sw" + (ui.focus.get(d.id) === key ? " on" : "")}, parent);
+  const top = el("div", {class:"swrow"}, row);
+  const b = el("button", {class:"swmain", type:"button", "aria-pressed": ui.focus.get(d.id) === key ? "true" : "false", "aria-label":"Evidenzia nell'anteprima: " + roleLabel(d, g.key, i)}, top);
+  const ch = el("span", {class:"chip" + (sl.vuoto ? " todo" : "")}, b); if (!sl.vuoto) ch.style.setProperty("--c", x.hex);
+  const tx = el("span", {class:"swt"}, b);
+  el("span", {class:"role", text:roleLabel(d, g.key, i)}, tx);
+  const nm = el("span", {class:"nm", text: sl.vuoto ? "Da scegliere" : x.name}, tx);
+  if (!sl.vuoto) el("span", {class:"lp", text:x.sku}, nm);
+  const nt = el("span", {class:"note"}, tx);
+  if (!sl.vuoto){
+    if (owns(sl.sku)) el("span", {class:"tag have", text:"ce l'hai"}, nt);
+    else if (d.modo === "possesso" && inventory.size) el("span", {class:"tag buy", text:"da comprare"}, nt);
+    if (g.key === "fondi") el("span", {class:"tag " + (sl.da === "tu" ? "tuo" : "mio"), text: sl.da === "tu" ? "scelto da te" : "consigliato"}, nt);
+    if (sl.note) nt.appendChild(document.createTextNode(sl.note));
+    if (g.key === "outline" && i === 0){
+      const fills = d.fill.filter(f => !f.vuoto).map(f => col(f.sku));
+      if (fills.length){ nt.appendChild(document.createTextNode((sl.note ? " · " : "") + "stacco: ")); fills.forEach((f, k) => { if (k) nt.appendChild(document.createTextNode(" · ")); const r = ratio(x.hex, f.hex); el("span", {class: r < 3 ? "low" : "okc", text:fmt(r) + " su " + f.name + (r < 3 ? " (basso)" : "")}, nt); }); }
+    }
+    if (g.key === "fondi"){ const slot = d.layout.indexOf(i); nt.appendChild(document.createTextNode((nt.childNodes.length > 1 ? " · " : "") + (slot >= 0 ? "nell'anteprima: " + ["il fondo pieno","la nuvola","la fascia","i pois"][slot] : "non nell'anteprima"))); }
+  } else nt.textContent = "tocca «Cambia» o usa il colore consigliato qui sotto";
+  b.addEventListener("click", () => {
+    const on = ui.focus.get(d.id) === key;
+    parent.parentNode.querySelectorAll(".sw.on").forEach(n => n.classList.remove("on"));
+    parent.parentNode.querySelectorAll(".swmain[aria-pressed='true']").forEach(n => n.setAttribute("aria-pressed", "false"));
+    if (on){ ui.focus.delete(d.id); focusArt(svg, key, false); }
+    else { ui.focus.set(d.id, key); row.classList.add("on"); b.setAttribute("aria-pressed", "true"); focusArt(svg, key, true); }
+  });
+  const side = el("div", {class:"side"}, top);
+  if (canWrite && !sl.vuoto){
+    const stp = el("span", {class:"stepper sm"}, side);
+    const minus = el("button", {type:"button", "aria-label":"Una bomboletta in meno", text:"−"}, stp);
+    el("output", {text:"×" + sl.qty}, stp);
+    const plus = el("button", {type:"button", "aria-label":"Una bomboletta in più", text:"+"}, stp);
+    minus.disabled = sl.qty <= 1; plus.disabled = sl.qty >= 9;
+    minus.addEventListener("click", () => { if (sl.qty > 1) mutate(d, () => { sl.qty--; }); });
+    plus.addEventListener("click", () => { if (sl.qty < 9) mutate(d, () => { sl.qty++; }); });
+  } else if (!sl.vuoto) el("span", {class:"cost", text:"×" + sl.qty}, side);
+  if (!sl.vuoto){ const hx = el("button", {class:"hex", type:"button", text:x.hex, "aria-label":"Copia " + x.hex}, side); hx.addEventListener("click", () => copy(x.hex.toUpperCase(), "Copiato " + x.hex.toUpperCase(), hx)); }
+  if (canWrite){
+    const chg = el("button", {class:"btn sm", type:"button", text:"Cambia", "aria-label":"Cambia " + roleLabel(d, g.key, i)}, side);
+    chg.addEventListener("click", () => openPicker(d, {g:g.key, i}, roleLabel(d, g.key, i)));
+    if (d[g.key].length > g.min){
+      const rm = el("button", {class:"btn sm danger", type:"button", text:"Togli", "aria-label":"Togli " + roleLabel(d, g.key, i)}, side);
+      rm.addEventListener("click", () => mutate(d, () => { d[g.key].splice(i, 1); if (g.key === "fondi") d.layout = [...Array(Math.min(4, d.fondi.length)).keys()]; ui.focus.delete(d.id); }));
+    }
+  }
+  if (g.key === "extra" && canWrite){
+    const w = el("div", {class:"row"}, row); w.style.marginLeft = "50px";
+    el("label", {class:"note", for:"ruolo-" + d.id + "-" + i, text:"A cosa serve:"}, w);
+    const inp = el("input", {class:"roleinput", type:"text", id:"ruolo-" + d.id + "-" + i, maxlength:"24"}, w);
+    inp.value = sl.ruolo;
+    inp.addEventListener("change", () => { const v = inp.value.trim().slice(0, 24) || "Extra"; if (v !== sl.ruolo) mutate(d, () => { sl.ruolo = v; }); });
+  }
+  const a = altFor(d, g.key, i);
+  if (a){
+    const box = el("div", {class:"alt"}, row);
+    const ac = el("span", {class:"chip"}, box); ac.style.setProperty("--c", a.col.hex);
+    const at = el("span", null, box);
+    at.appendChild(document.createTextNode(sl.vuoto ? "Consigliato: " : "Alternativa: "));
+    el("b", {text:a.col.name + " " + a.col.sku}, at);
+    at.appendChild(document.createTextNode(" "));
+    el("span", {class:"why", text:"· " + a.why}, at);
+    if (canWrite){
+      const use = el("button", {class:"btn sm", type:"button", text:"Usa", "aria-label":"Usa " + a.col.name}, box);
+      use.addEventListener("click", () => mutate(d, () => {
+        const old = sl.sku, wasEmpty = sl.vuoto;
+        sl.sku = a.col.sku; sl.vuoto = false; sl.note = wasEmpty ? (a.why || "").replace(/^ti consiglio questo: /, "") : "";
+        sl.alt = wasEmpty ? null : {sku:old, why:"il colore di prima"};
+        if (g.key === "fondi") sl.da = wasEmpty ? "io" : "tu";
+      }));
+    } else el("span", null, box);
+  }
+}
+
+/* ---- I miei colori ---- */
+let invQ = "", invFam = "tutti";
+function renderInventory(){
+  const w = el("section", {class:"inv", "aria-labelledby":"inv-h"}, viewEl);
+  const top = el("div", {class:"homehead"}, w);
+  const tt = el("div", {class:"q"}, top);
+  el("h2", {id:"inv-h", text:"I miei colori"}, tt);
+  el("p", {class:"lede", text:"Tocca le bombolette che hai già. Il formulatore le usa per prime quando scegli «Con i colori che ho», e nelle liste ti dice cosa ti manca. Si salvano da sole."}, tt);
+  const done = el("button", {class:"btn primary big", type:"button", text: view.back === "wizard" ? "Fatto: torna allo schema" : "Fatto"}, top);
+  done.addEventListener("click", () => go(view.back === "wizard" ? {name:"wizard"} : {name:"home"}));
+  const count = el("p", {class:"cost", text: inventory.size + " colori segnati"}, w);
+  const q = el("input", {class:"search", type:"search", id:"inv-q", placeholder:"Cerca per nome o codice", "aria-label":"Cerca tra i colori"}, w);
+  q.value = invQ;
+  const chips = el("div", {class:"chips", role:"group", "aria-label":"Famiglie"}, w);
+  const mine = [["mine", "Solo i miei", null]].concat(FAMS);
+  mine.forEach(([k, label, dot]) => {
+    const b = el("button", {type:"button", "aria-pressed": invFam === k ? "true" : "false"}, chips);
+    if (dot){ const i = el("i", null, b); i.style.background = dot; }
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener("click", () => { invFam = k; render(); });
+  });
+  const grid = el("div", {class:"invgrid"}, w);
+  const draw = () => {
+    grid.textContent = "";
+    const qq = invQ.trim().toLowerCase().replace(/^lp-?/, "");
+    const list = COLS.filter(x => (invFam === "tutti" || (invFam === "mine" ? owns(x.sku) : fam(x) === invFam)) && (!qq || x.name.toLowerCase().includes(qq) || x.sku.toLowerCase().replace("lp-", "").includes(qq)))
+      .sort((a, b) => (famIndex(a) - famIndex(b)) || (a.H - b.H) || (b.L - a.L));
+    if (!list.length){ el("p", {class:"pknone", text: invFam === "mine" ? "Non hai ancora segnato nessun colore." : "Nessun colore con questo nome o codice."}, grid); return; }
+    list.forEach(x => {
+      const b = el("button", {class:"ic", type:"button", "aria-pressed": owns(x.sku) ? "true" : "false", "aria-label":x.name + " " + x.sku}, grid);
+      const c = el("span", {class:"sw-c"}, b); c.style.setProperty("--c", x.hex);
+      el("b", {text:x.name}, b); el("span", {text:x.sku}, b);
+      b.addEventListener("click", () => {
+        if (!canWrite){ toast("Solo lettura"); return; }
+        if (owns(x.sku)) inventory.delete(x.sku); else inventory.add(x.sku);
+        b.setAttribute("aria-pressed", owns(x.sku) ? "true" : "false");
+        count.textContent = inventory.size + " colori segnati";
+        saveInventory();
+      });
+    });
+  };
+  q.addEventListener("input", () => { invQ = q.value; draw(); });
+  draw();
+}
+
+/* ================= Catalogo (sostituzione manuale) ================= */
+const picker = document.getElementById("picker"), pkQ = document.getElementById("pk-q"), pkBody = document.getElementById("pk-body"), pkFams = document.getElementById("pk-fams");
+let pk = null, lastFocus = null;
+FAMS.forEach(([key, label, dot]) => {
+  const b = el("button", {type:"button", "aria-pressed": key === "tutti" ? "true" : "false", "data-fam":key}, pkFams);
+  if (dot){ const i = el("i", null, b); i.style.background = dot; }
+  b.appendChild(document.createTextNode(label));
+  b.addEventListener("click", () => { if (pk){ pk.fam = key; pkFams.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.fam === key ? "true" : "false")); drawPicker(); } });
+});
+function openPicker(d, slot, label){
+  lastFocus = document.activeElement;
+  pk = {id:d.id, slot, fam:"tutti"};
+  document.getElementById("pk-title").textContent = (slot.add ? "Aggiungi · " : "Cambia · ") + label;
+  document.getElementById("pk-sub").textContent = d.nome;
+  pkQ.value = "";
+  pkFams.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.fam === "tutti" ? "true" : "false"));
+  picker.hidden = false;
+  drawPicker();
+  setTimeout(() => { try { pkQ.focus(); } catch(e) {} }, 30);
+}
+function closePicker(){ picker.hidden = true; pk = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch(e) {} }
+function swatchBtn(parent, x, curSku, sub){
+  const b = el("button", {class:"sx", type:"button", "aria-current": x.sku === curSku ? "true" : "false", "aria-label":x.name + " " + x.sku}, parent);
+  const c = el("span", {class:"sw-c"}, b); c.style.setProperty("--c", x.hex);
+  el("b", {text:x.name}, b);
+  el("span", {text:x.sku + " · " + x.hex.toUpperCase()}, b);
+  if (sub) el("em", {text:sub}, b);
+  b.addEventListener("click", () => pick(x));
+}
+function suggestFor(d, slot){
+  const g = slot.g, sl = slot.add ? null : d[g][slot.i], cur = sl && !sl.vuoto ? col(sl.sku) : null;
+  const used = usedSkus(d);
+  if (g === "design") return {title:"Toni delle lettere", list:designList(d, slot.add ? d.design.length : slot.i, cur).slice(0, 8)};
+  if (g === "outline") return (slot.add ? d.outline.length : slot.i) > 0 ? {title:"Chiari che staccano dall'outline", list:outlineList(d, cur, true).slice(0, 8)} : {title:"Quelli che staccano di più dalle lettere", list:outlineList(d, cur, false).slice(0, 8)};
+  if (g === "fondi") return {title:"Saturi a contrasto con le lettere", list:contrastFondoList(d).slice(0, 8)};
+  if (g === "extra"){ const k = slot.add ? d.extra.length : slot.i; if (k === 0) return {title:"Chiari per le luci", list:COLS.filter(x => auto(x) && x.L > 0.9 && !used.has(x.sku)).sort((a, b) => b.L - a.L).slice(0, 8)}; if (k === 1) return {title:"Medio scuri per il 3D", list:COLS.filter(x => auto(x) && x.L >= 0.28 && x.L <= 0.5 && x.C >= 0.06 && !used.has(x.sku)).sort((a, b) => b.C - a.C).slice(0, 8)}; return {title:"Saturi per i dettagli", list:COLS.filter(x => auto(x) && x.C >= 0.15 && !used.has(x.sku)).sort((a, b) => b.C - a.C).slice(0, 8)}; }
+  if (cur) return {title:"Vicini a " + cur.name, list:nearList(cur, used, false).slice(0, 8)};
+  return {title:"Saturi e luminosi", list:COLS.filter(x => auto(x) && x.C >= 0.15 && !used.has(x.sku)).sort((a, b) => b.C - a.C).slice(0, 8)};
+}
+function drawPicker(){
+  if (!pk) return;
+  const d = designs.find(x => x.id === pk.id); if (!d){ closePicker(); return; }
+  pkBody.textContent = "";
+  const q = pkQ.value.trim().toLowerCase().replace(/^lp-?/, "");
+  const sl = pk.slot.add ? null : d[pk.slot.g][pk.slot.i];
+  const curSku = sl && !sl.vuoto ? sl.sku : null;
+  if (!q && pk.fam === "tutti"){
+    if (sl && sl.alt && BY.has(sl.alt.sku)){
+      el("h4", {text: sl.vuoto ? "Il colore che ti consiglio" : "L'alternativa consigliata"}, pkBody);
+      swatchBtn(el("div", {class:"pkgrid"}, pkBody), col(sl.alt.sku), curSku, "");
+    }
+    const sug = suggestFor(d, pk.slot);
+    if (sug.list.length){
+      el("h4", {text:"Consigliati · " + sug.title}, pkBody);
+      const g1 = el("div", {class:"pkgrid"}, pkBody);
+      const fills = fillCols(d);
+      sug.list.forEach(x => swatchBtn(g1, x, curSku, pk.slot.g === "outline" && fills.length ? "stacca " + fmt(minContrast(x.hex, fills)) : (owns(x.sku) ? "ce l'hai" : "")));
+    }
+    if (inventory.size){
+      el("h4", {text:"I tuoi colori · " + inventory.size}, pkBody);
+      const g0 = el("div", {class:"pkgrid"}, pkBody);
+      COLS.filter(x => owns(x.sku)).sort((a, b) => (famIndex(a) - famIndex(b)) || (a.H - b.H)).forEach(x => swatchBtn(g0, x, curSku, "ce l'hai"));
+    }
+  }
+  const list = COLS.filter(x => (pk.fam === "tutti" || fam(x) === pk.fam) && (!q || x.name.toLowerCase().includes(q) || x.sku.toLowerCase().replace("lp-", "").includes(q)));
+  el("h4", {text: q ? "Risultati · " + list.length : (pk.fam === "tutti" ? "Tutti i colori Loop · " + list.length : FAMS.find(f => f[0] === pk.fam)[1] + " · " + list.length)}, pkBody);
+  if (!list.length){ el("p", {class:"pknone", text:"Nessun colore con questo nome o codice. Prova con una parte del nome, per esempio «ros» o «20»."}, pkBody); return; }
+  const g2 = el("div", {class:"pkgrid"}, pkBody);
+  list.sort((a, b) => (famIndex(a) - famIndex(b)) || (a.H - b.H) || (b.L - a.L)).forEach(x => swatchBtn(g2, x, curSku, owns(x.sku) ? "ce l'hai" : ""));
+}
+function pick(x){
+  const d = designs.find(y => y.id === pk.id); if (!d) return;
+  const slot = pk.slot;
+  mutate(d, () => {
+    if (slot.add){
+      const i = d[slot.g].length;
+      d[slot.g].push(slotIn({sku:x.sku, da:"tu", ruolo: slot.g === "extra" ? EXTRA_NAMES[i] : undefined}, slot.g, i));
+      if (slot.g === "fondi") d.layout = [...Array(Math.min(4, d.fondi.length)).keys()];
+    } else {
+      const sl = d[slot.g][slot.i];
+      if (sl.sku !== x.sku || sl.vuoto){ sl.alt = sl.vuoto ? null : {sku:sl.sku, why:"il colore di prima"}; sl.sku = x.sku; sl.vuoto = false; sl.note = ""; if (slot.g === "fondi") sl.da = "tu"; }
+    }
+  });
+  toast(x.name + " · " + x.sku);
+  closePicker();
+}
+pkQ.addEventListener("input", drawPicker);
+document.getElementById("pk-close").addEventListener("click", closePicker);
+picker.addEventListener("click", e => { if (e.target === picker) closePicker(); });
+document.addEventListener("keydown", e => {
+  if (picker.hidden) return;
+  if (e.key === "Escape"){ closePicker(); return; }
+  if (e.key === "Tab"){ const f = [...picker.querySelectorAll("button, input")].filter(n => !n.disabled && n.offsetParent !== null); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); } }
+});
+
+/* ================= Utilità ================= */
+const toastEl = document.getElementById("toast");
+let toastT;
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 2200); }
+function copy(text, ok, node){
+  const failCopy = () => { if (node){ try { const sel = window.getSelection(); const rg = document.createRange(); rg.selectNodeContents(node); sel.removeAllRanges(); sel.addRange(rg); } catch(e) {} } toast("Copia bloccata qui: il testo è selezionato, copialo a mano"); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(ok), failCopy); else failCopy(); } catch(e){ failCopy(); }
+}
+document.getElementById("go-home").addEventListener("click", () => go({name:"home"}));
+document.getElementById("go-inv").addEventListener("click", () => go({name:"inv"}));
+document.getElementById("go-new").addEventListener("click", startWizard);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitAll(false));
+
+/* ================= Avvio ================= */
+render();
+(async function start(){
+  let baseInv = [];
+  try {
+    const r = await fetch("combos.json", {cache:"no-cache"});
+    if (r.ok){ const j = await r.json(); if (j && j.combos && typeof j.combos === "object" && !Array.isArray(j.combos)) base = j.combos; if (j && Array.isArray(j.inventario)) baseInv = j.inventario.map(String); }
+    else setStatus("err", "Non trovo i disegni di partenza: vedi solo quelli di questo dispositivo");
+  } catch(e){ setStatus("err", "Senza rete: vedi solo i disegni di questo dispositivo"); }
+  inventory = new Set((localData.inventory || baseInv).filter(x => BY.has(x)));
+  rebuild();
+  booted = true;
+  if (statusEl.dataset.s !== "err") setStatus("ok", "Pronto · si salva su questo dispositivo");
+  render(); fitAll(true);
+})();
+</script>
+</body>
+</html>

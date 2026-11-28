@@ -1,0 +1,384 @@
+{
+ "versione": 1,
+ "combos": {
+  "bosco": {
+   "brief": "un fondo molto saturo che stacchi da PORTO, COPENHAGEN e bianco.",
+   "design": [
+    {
+     "da": "io",
+     "qty": 1,
+     "sku": "LP-106"
+    }
+   ],
+   "extra": [],
+   "fill": [
+    {
+     "da": "io",
+     "note": "le lettere",
+     "qty": 3,
+     "sku": "LP-276"
+    },
+    {
+     "da": "io",
+     "note": "sfuma il fondo delle lettere",
+     "qty": 1,
+     "sku": "LP-161"
+    }
+   ],
+   "fondi": [
+    {
+     "da": "tu",
+     "note": "lo stesso fucsia del secondario",
+     "qty": 1,
+     "sku": "LP-161"
+    },
+    {
+     "da": "tu",
+     "note": "tienilo lontano dalle lettere: qualsiasi outline scuro ci si confonde",
+     "qty": 1,
+     "sku": "LP-190"
+    },
+    {
+     "da": "tu",
+     "note": "dietro le lettere fa staccare l'outline al massimo",
+     "qty": 1,
+     "sku": "LP-100"
+    },
+    {
+     "da": "io",
+     "note": "ciano pieno: non somiglia né ai due magenta né al bianco",
+     "qty": 1,
+     "sku": "LP-203"
+    }
+   ],
+   "layout": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "modificata": false,
+   "modo": "chat",
+   "nome": "Bosco Acido",
+   "ordine": 1,
+   "outline": [
+    {
+     "da": "io",
+     "note": "prugna quasi nera: lega col fucsia",
+     "qty": 2,
+     "sku": "LP-194"
+    }
+   ],
+   "pattern": "strisce",
+   "scritta": "LOOP",
+   "seed": 1,
+   "why": "Ho aggiunto METZ, il ciano pieno. Giallo, fucsia e ciano sono i tre colori primari della stampa: messi insieme si separano al massimo, e il ciano non si confonde né con PORTO e COPENHAGEN né col bianco. Tieni COPENHAGEN lontano dalle lettere, perché è troppo vicino a qualsiasi outline scuro."
+  },
+  "cemento": {
+   "brief": "suggeriscimi 2 colori di fondo.",
+   "design": [
+    {
+     "da": "io",
+     "qty": 1,
+     "sku": "LP-120"
+    }
+   ],
+   "extra": [],
+   "fill": [
+    {
+     "da": "io",
+     "note": "le lettere",
+     "qty": 3,
+     "sku": "LP-128"
+    },
+    {
+     "da": "io",
+     "note": "sfuma il fondo delle lettere",
+     "qty": 1,
+     "sku": "LP-205"
+    }
+   ],
+   "fondi": [
+    {
+     "da": "io",
+     "note": "verde pieno: contrasta sia con l'arancio sia col blu",
+     "qty": 1,
+     "sku": "LP-266"
+    },
+    {
+     "da": "io",
+     "note": "lime chiarissimo, a tono col verde: dietro le lettere fa staccare l'outline",
+     "qty": 1,
+     "sku": "LP-262"
+    }
+   ],
+   "layout": [
+    0,
+    1
+   ],
+   "modificata": false,
+   "modo": "chat",
+   "nome": "Cemento & Arancio",
+   "ordine": 3,
+   "outline": [
+    {
+     "da": "io",
+     "note": "blu notte quasi nero: riprende il secondario",
+     "qty": 2,
+     "sku": "LP-218"
+    }
+   ],
+   "pattern": "rombi",
+   "scritta": "LOOP",
+   "seed": 1,
+   "why": "FIRENZE è il verde più saturo di Loop e sul cerchio sta a metà strada fra arancio e blu, quindi contrasta con tutti e due. LA SPEZIA, un lime chiarissimo, è a tono con FIRENZE: dietro le lettere fa leggere bene l'outline e ti tiene la tela verde."
+  },
+  "freddo": {
+   "brief": "MALMO come fondo e un altro colore più scuro della stessa scala.",
+   "design": [
+    {
+     "da": "io",
+     "qty": 1,
+     "sku": "LP-265"
+    }
+   ],
+   "extra": [],
+   "fill": [
+    {
+     "da": "io",
+     "note": "le lettere",
+     "qty": 3,
+     "sku": "LP-263"
+    },
+    {
+     "da": "io",
+     "note": "sfuma il fondo delle lettere",
+     "qty": 1,
+     "sku": "LP-142"
+    }
+   ],
+   "fondi": [
+    {
+     "da": "tu",
+     "note": "dietro le lettere: l'outline FALUN ci stacca bene",
+     "qty": 1,
+     "sku": "LP-182"
+    },
+    {
+     "da": "io",
+     "note": "il viola più scuro della scala che non si confonde con l'outline; usalo all'esterno",
+     "qty": 1,
+     "sku": "LP-191"
+    }
+   ],
+   "layout": [
+    1,
+    0
+   ],
+   "modificata": false,
+   "modo": "chat",
+   "nome": "Grigio Freddo & Lime",
+   "ordine": 4,
+   "outline": [
+    {
+     "da": "io",
+     "note": "viola notte: opposto del lime",
+     "qty": 2,
+     "sku": "LP-185"
+    }
+   ],
+   "pattern": "zig-zag",
+   "scritta": "LOOP",
+   "seed": 1,
+   "why": "Mi piace: il lavanda è l'opposto del lime, quindi le lettere saltano fuori, e il corallo ci regge bene. Come viola più scuro ti consiglio MOSS: MORA è troppo vicino all'outline FALUN e GOTEBERG troppo vicino a MALMO. Metti MALMO dietro le lettere e MOSS all'esterno, perché sul MOSS l'outline si vede poco."
+  },
+  "grafite": {
+   "brief": "che fondo faresti?",
+   "design": [
+    {
+     "da": "io",
+     "qty": 1,
+     "sku": "LP-140"
+    }
+   ],
+   "extra": [],
+   "fill": [
+    {
+     "da": "io",
+     "note": "le lettere",
+     "qty": 3,
+     "sku": "LP-139"
+    },
+    {
+     "da": "io",
+     "note": "sfuma il fondo delle lettere",
+     "qty": 1,
+     "sku": "LP-360"
+    }
+   ],
+   "fondi": [
+    {
+     "da": "io",
+     "note": "azzurro pieno, l'opposto del rosso",
+     "qty": 1,
+     "sku": "LP-204"
+    },
+    {
+     "da": "io",
+     "note": "grigio chiaro a tono col grigio delle lettere: tiene la tela grigia",
+     "qty": 1,
+     "sku": "LP-352"
+    }
+   ],
+   "layout": [
+    0,
+    1
+   ],
+   "modificata": false,
+   "modo": "chat",
+   "nome": "Grafite & Rosso",
+   "ordine": 6,
+   "outline": [
+    {
+     "da": "io",
+     "note": "nero pieno",
+     "qty": 2,
+     "sku": "LP-104"
+    }
+   ],
+   "pattern": "rombi",
+   "scritta": "LOOP",
+   "seed": 1,
+   "why": "Farei LENS, l'azzurro pieno, che è l'opposto del rosso: con l'outline nero il pezzo stacca al massimo. Come secondo fondo NEW YORK, un grigio chiaro a tono col grigio delle lettere, che ti tiene la tela grigia."
+  },
+  "petrolio": {
+   "brief": "un fondo molto saturo che stacchi da LONDON e MALMO.",
+   "design": [
+    {
+     "da": "io",
+     "qty": 1,
+     "sku": "LP-146"
+    }
+   ],
+   "extra": [],
+   "fill": [
+    {
+     "da": "io",
+     "note": "le lettere",
+     "qty": 3,
+     "sku": "LP-136"
+    },
+    {
+     "da": "io",
+     "note": "sfuma il fondo delle lettere",
+     "qty": 1,
+     "sku": "LP-108"
+    }
+   ],
+   "fondi": [
+    {
+     "da": "tu",
+     "note": "lo stesso bordeaux del design: mettilo lontano dalle lettere, l'outline KOLN ci quasi sparisce",
+     "qty": 1,
+     "sku": "LP-146"
+    },
+    {
+     "da": "tu",
+     "note": "dietro le lettere: l'outline KOLN ci stacca bene",
+     "qty": 1,
+     "sku": "LP-182"
+    },
+    {
+     "da": "io",
+     "note": "verde menta pieno, opposto sia del bordeaux sia del lavanda",
+     "qty": 1,
+     "sku": "LP-258"
+    }
+   ],
+   "layout": [
+    2,
+    1,
+    0
+   ],
+   "modificata": false,
+   "modo": "chat",
+   "nome": "Petrolio & Fuoco",
+   "ordine": 2,
+   "outline": [
+    {
+     "da": "io",
+     "note": "bordeaux quasi nero: chiude rosso e giallo",
+     "qty": 2,
+     "sku": "LP-325"
+    }
+   ],
+   "pattern": "bolle",
+   "scritta": "LOOP",
+   "seed": 1,
+   "why": "Ho aggiunto MODENA, il verde menta pieno: sul cerchio dei colori sta dalla parte opposta sia del bordeaux sia del lavanda, e contrasta anche col rosso delle lettere. Metti MALMO dietro le lettere e LONDON più lontano, perché sul LONDON l'outline KOLN quasi sparisce."
+  },
+  "smeraldo": {
+   "brief": "fondo verde acido e bianco: che mi consigli?",
+   "design": [
+    {
+     "da": "io",
+     "qty": 1,
+     "sku": "LP-160"
+    }
+   ],
+   "extra": [],
+   "fill": [
+    {
+     "da": "io",
+     "note": "le lettere",
+     "qty": 3,
+     "sku": "LP-161"
+    },
+    {
+     "da": "io",
+     "note": "sfuma il fondo delle lettere",
+     "qty": 1,
+     "sku": "LP-258"
+    }
+   ],
+   "fondi": [
+    {
+     "alt": {
+      "sku": "LP-278",
+      "why": "scelta da me: lo stesso verde acido un po' più scuro, stacca di più dal bianco"
+     },
+     "da": "io",
+     "note": "il verde acido più saturo di Loop, opposto del fucsia",
+     "qty": 1,
+     "sku": "LP-277"
+    },
+    {
+     "da": "tu",
+     "note": "dietro le lettere",
+     "qty": 1,
+     "sku": "LP-100"
+    }
+   ],
+   "layout": [
+    0,
+    1
+   ],
+   "modificata": false,
+   "modo": "chat",
+   "nome": "Smeraldo & Fucsia",
+   "ordine": 5,
+   "outline": [
+    {
+     "da": "io",
+     "note": "verde quasi nero: lega con la menta",
+     "qty": 2,
+     "sku": "LP-269"
+    }
+   ],
+   "pattern": "bolle",
+   "scritta": "LOOP",
+   "seed": 1,
+   "why": "Come verde acido ti consiglio NAPOLI: è il più saturo della gamma ed è l'opposto del fucsia. NAPOLI e bianco sono chiari quasi uguali e si distinguono per colore; se vuoi più stacco tra i due fondi, l'alternativa è SALERNO, lo stesso acido un po' più scuro."
+  }
+ }
+}
