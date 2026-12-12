@@ -380,5 +380,68 @@
    "seed": 1,
    "why": "Come verde acido ti consiglio NAPOLI: è il più saturo della gamma ed è l'opposto del fucsia. NAPOLI e bianco sono chiari quasi uguali e si distinguono per colore; se vuoi più stacco tra i due fondi, l'alternativa è SALERNO, lo stesso acido un po' più scuro."
   }
- }
+ },
+ "colori": [
+  {
+   "id": "foto-2026-12-12",
+   "skus": [
+    "LP-109",
+    "LP-110",
+    "LP-141",
+    "LP-151",
+    "LP-155",
+    "LP-201",
+    "LP-203",
+    "LP-204",
+    "LP-206",
+    "LP-211",
+    "LP-213",
+    "LP-222",
+    "LP-249",
+    "LP-255",
+    "LP-256",
+    "LP-258",
+    "LP-261",
+    "LP-267",
+    "LP-270",
+    "LP-272",
+    "LP-277",
+    "LP-299",
+    "LP-303",
+    "LP-311",
+    "LP-320",
+    "LP-340",
+    "LP-347",
+    "LP-348",
+    "LP-362",
+    "LP-367",
+    "MBK:BLK6150"
+   ]
+  },
+  {
+   "id": "ordine-2026-11-24",
+   "skus": [
+    "LP-100",
+    "LP-104",
+    "LP-108",
+    "LP-123",
+    "LP-128",
+    "LP-139",
+    "LP-161",
+    "LP-164",
+    "LP-180",
+    "LP-183",
+    "LP-185",
+    "LP-189",
+    "LP-221",
+    "LP-262",
+    "LP-279",
+    "LP-309",
+    "LP-312",
+    "LP-314",
+    "LP-375",
+    "LP-380"
+   ]
+  }
+ ]
 }
