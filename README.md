@@ -16,6 +16,6 @@ Marchi e carte colori dentro `index.html` (988 colori in tutto):
 Letti il 28/11/2026. Sono la resa a schermo: la vernice vera può scostarsi un po'. Lucidi, satinati, cromati, metallizzati e fluo si scelgono solo a mano.
 
 - `combos.json`: le combo personali, comprese quelle nuove chieste in chat (senza `marca` sono Loop). Si vedono solo aprendo la pagina con `?mie` (una volta per dispositivo; `?mie=0` le toglie). Chi apre il link normale parte vuoto.
-- In `combos.json`, `colori` è la lista dei gruppi di colori posseduti (`{id, skus}`): con `?mie` ogni gruppo si aggiunge a «I miei colori» una volta sola per dispositivo.
+- In `combos.json`, `colori` è la lista dei gruppi di colori posseduti (`{id, skus, togli}`): con `?mie` ogni gruppo si applica a «I miei colori» una volta sola per dispositivo; `togli` leva i colori finiti.
 - Le modifiche fatte nella pagina restano nel browser del dispositivo; «Esporta» e «Importa» le spostano su un altro (si leggono anche i file esportati col vecchio nome Formulatore).
 - Da una foto: la foto resta nel browser, non si salva e non si invia. Capmix trova da solo fino a 4 colori principali, e prende quelli che tocchi; ognuno diventa il colore più vicino del marchio scelto.

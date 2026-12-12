@@ -711,6 +711,8 @@ function generate(opts){
     }
     const any = base.find(x => !used.has(x.sku)) || base[0]; used.add(any.sku); if (useOwned && !owns(any.sku)) missing++; return any;
   }
+  /* luci e fasce chiare: se hai già un quasi bianco va bene quello, prima di farti comprare il bianco */
+  const chiari = [y => useOwned && owns(y.sku) && y.L > 0.91, y => y.L > 0.93, y => y.L > 0.85];
   const n = opts.counts;
   const famWanted = opts.famiglia && opts.famiglia !== "tutti" ? opts.famiglia : null;
   const semi = (opts.semi || []).filter(x => BY.has(x)).map(col).filter(x => x.brand === marca);
@@ -783,7 +785,7 @@ function generate(opts){
       ], y => y.C * (0.35 + hd(y.H, dom.H) / 180) + r() * 0.03, 4);
       notes.fondi.push("@n.fondoContr");
     } else if (k === 2){
-      x = choose([y => y.L > 0.93, y => y.L > 0.85], y => y.L + r() * 0.02, 3);
+      x = choose(chiari, y => y.L + r() * 0.02, 3);
       notes.fondi.push("@n.fondoBand");
     } else {
       x = choose([y => y.C >= 0.12 && fills.every(f => hd(y.H, f.H) >= 50), y => y.C >= 0.08], y => y.C + r() * 0.04, 4);
@@ -794,7 +796,7 @@ function generate(opts){
   const extras = [];
   for (let e = 0; e < n.extra; e++){
     let x;
-    if (e === 0){ x = choose([y => y.L > 0.93, y => y.L > 0.85], y => y.L + r() * 0.02, 3); notes.extra.push("@n.lights"); }
+    if (e === 0){ x = choose(chiari, y => y.L + r() * 0.02, 3); notes.extra.push("@n.lights"); }
     else if (e === 1){
       const ref = fondi[1] || fondi[0] || dom;
       x = choose([y => y.L >= 0.28 && y.L <= 0.5 && y.C >= 0.06 && hd(y.H, ref.H) <= 40, y => y.L >= 0.25 && y.L <= 0.55 && y.C >= 0.04], y => y.C + r() * 0.05, 4);
@@ -1795,10 +1797,10 @@ render();
     } catch(e){ setStatus("err", "st.offline"); }
   }
   inventory = new Set((localData.inventory || baseInv).filter(x => BY.has(x)));
-  /* gruppi di colori letti dalle foto (combos.json, «colori»): ognuno si aggiunge una volta sola per dispositivo, così quelli tolti a mano non ricompaiono */
+  /* gruppi di colori letti dalle foto (combos.json, «colori»): ognuno si applica una volta sola per dispositivo, così quelli tolti a mano non ricompaiono; «togli» leva i colori finiti */
   const nuovi = lotti.filter(l => l && l.id && Array.isArray(l.skus) && !localData.caricati.includes(String(l.id)));
   if (nuovi.length){
-    nuovi.forEach(l => { l.skus.forEach(x => { if (BY.has(String(x))) inventory.add(String(x)); }); localData.caricati.push(String(l.id)); });
+    nuovi.forEach(l => { l.skus.forEach(x => { if (BY.has(String(x))) inventory.add(String(x)); }); (Array.isArray(l.togli) ? l.togli : []).forEach(x => inventory.delete(String(x))); localData.caricati.push(String(l.id)); });
     saveInventory();
   }
   rebuild();
