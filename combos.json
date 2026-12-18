@@ -389,14 +389,36 @@
      "sku": "LP-108",
      "qty": 1,
      "da": "tu",
-     "note": "il tuo fondo giallo: i conti valgono anche per SEVILLA e MALAGA"
+     "note": "la parete gialla: è qui solo per vedere il pezzo, non va spruzzata (vale anche per SEVILLA e MALAGA)"
+    },
+    {
+     "sku": "LP-380",
+     "qty": 1,
+     "da": "io",
+     "note": "a tono con PORTO, dietro le lettere: stacca 2,0:1 dalla parete e 4,8:1 da TALLINN",
+     "alt": {
+      "sku": "LP-189",
+      "why": "stacca 2,1:1 dalla parete e 4,5:1 dall'outline, ne hai 1"
+     }
+    },
+    {
+     "sku": "LP-205",
+     "qty": 1,
+     "da": "io",
+     "note": "a contrasto pieno, molto saturo: stacca 2,9:1 dalla parete e 3,3:1 da TALLINN",
+     "alt": {
+      "sku": "LP-206",
+      "why": "stacca 3,6:1 dalla parete e 2,7:1 dall'outline, ne hai 2"
+     }
     }
    ],
    "layout": [
-    0
+    0,
+    1,
+    2
    ],
    "modificata": false,
-   "brief": "tre combo per il fondo giallo, con i colori che hai",
+   "brief": "tre combo per la parete gialla, con fondi che staccano dal giallo e i colori che hai",
    "ordine": 7,
    "nome": "Limone & Magenta",
    "pattern": "pois",
@@ -447,7 +469,7 @@
      }
     }
    ],
-   "why": "Fucsia e ciano sono i due colori più lontani dal giallo: il pezzo esce dal fondo anche prima dell'outline. TALLINN è un viola quasi nero, quindi lega col fucsia invece di spezzarlo. Hai tutto sullo stand."
+   "why": "Fucsia e ciano sono i due colori più lontani dal giallo. Sulla parete gialla i fondi devono stare a metà luminosità: abbastanza scuri da staccare dal giallo, abbastanza chiari da far leggere l'outline. SANTIAGO fa la nuvola a tono, LILLE il colpo saturo. Hai tutto sullo stand."
   },
   "limone-pervinca": {
    "scritta": "LOOP",
@@ -458,14 +480,36 @@
      "sku": "LP-108",
      "qty": 1,
      "da": "tu",
-     "note": "il tuo fondo giallo: i conti valgono anche per SEVILLA e MALAGA"
+     "note": "la parete gialla: è qui solo per vedere il pezzo, non va spruzzata (vale anche per SEVILLA e MALAGA)"
+    },
+    {
+     "sku": "LP-183",
+     "qty": 1,
+     "da": "io",
+     "note": "a tono con COSMOS, dietro le lettere: stacca 2,5:1 dalla parete e 3,7:1 da AJACCIO",
+     "alt": {
+      "sku": "LP-211",
+      "why": "stacca 2,1:1 dalla parete e 4,4:1 dall'outline, ne hai 2"
+     }
+    },
+    {
+     "sku": "LP-138",
+     "qty": 1,
+     "da": "io",
+     "note": "a contrasto pieno, molto saturo: stacca 2,4:1 dalla parete e 3,9:1 da AJACCIO",
+     "alt": {
+      "sku": "LP-143",
+      "why": "stacca 1,9:1 dalla parete e 4,9:1 dall'outline, ne hai 2"
+     }
     }
    ],
    "layout": [
-    0
+    0,
+    1,
+    2
    ],
    "modificata": false,
-   "brief": "tre combo per il fondo giallo, con i colori che hai",
+   "brief": "tre combo per la parete gialla, con fondi che staccano dal giallo e i colori che hai",
    "ordine": 8,
    "nome": "Limone & Pervinca",
    "pattern": "strisce",
@@ -516,7 +560,7 @@
      }
     }
    ],
-   "why": "Il pervinca di COSMOS BLUE LIGHT è il complementare esatto del giallo. È il motivo per cui l'hai preso: qui lavora da dominante. Flame su Loop: provalo prima in un angolo."
+   "why": "Il pervinca di COSMOS BLUE LIGHT è il complementare esatto del giallo. GOTEBERG fa la nuvola a tono e stacca 2,5:1 dalla parete; NEWCASTLE è il rosso saturo a contrasto. Flame su Loop: provalo prima in un angolo."
   },
   "limone-smeraldo": {
    "scritta": "LOOP",
@@ -527,14 +571,36 @@
      "sku": "LP-108",
      "qty": 1,
      "da": "tu",
-     "note": "il tuo fondo giallo: i conti valgono anche per SEVILLA e MALAGA"
+     "note": "la parete gialla: è qui solo per vedere il pezzo, non va spruzzata (vale anche per SEVILLA e MALAGA)"
+    },
+    {
+     "sku": "LP-267",
+     "qty": 1,
+     "da": "io",
+     "note": "a tono con lo smeraldo, dietro le lettere: stacca 2,0:1 dalla parete e 3,5:1 da BOLZANO",
+     "alt": {
+      "sku": "LP-272",
+      "why": "stacca 1,7:1 dalla parete e 4,1:1 dall'outline, ne hai 3"
+     }
+    },
+    {
+     "sku": "LP-205",
+     "qty": 1,
+     "da": "io",
+     "note": "a contrasto pieno, molto saturo: tienilo per la fascia o i pois: stacca 2,9:1 dalla parete e 2,5:1 da BOLZANO",
+     "alt": {
+      "sku": "LP-189",
+      "why": "stacca 2,1:1 dalla parete e 3,4:1 dall'outline, ne hai 1"
+     }
     }
    ],
    "layout": [
-    0
+    0,
+    1,
+    2
    ],
    "modificata": false,
-   "brief": "tre combo per il fondo giallo, con i colori che hai",
+   "brief": "tre combo per la parete gialla, con fondi che staccano dal giallo e i colori che hai",
    "ordine": 9,
    "nome": "Limone & Smeraldo",
    "pattern": "bolle",
@@ -585,7 +651,7 @@
      }
     }
    ],
-   "why": "La più fresca delle tre: verde e rosa sul giallo. Lo smeraldo è abbastanza lontano dal giallo da non confondersi, e l'outline petrolio lo chiude senza appesantirlo. Hai tutto sullo stand."
+   "why": "Verde e rosa sul giallo. SIENA fa la nuvola a tono, più scura del giallo; LILLE è il blu saturo a contrasto, da usare lontano dalle lettere perché con BOLZANO stacca solo 2,5:1. Hai tutto sullo stand."
   }
  },
  "colori": [
