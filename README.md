@@ -12,6 +12,8 @@ Marchi e carte colori dentro `index.html` (988 colori in tutto):
 | Kobra HP | 91 | campioni su Astrofat | 4,10 € |
 | Kobra LP | 107 | campioni su Astrofat (senza i trasparenti) | 4,30 € |
 | Molotow Premium | 213 | campioni su Astrofat | 4,95 € |
+| Flame Orange | 119 | campioni su Astrofat (solo quelli con campione) | 4,00 € |
+| Loop Fluo | 6 (dentro Loop) | campioni su Astrofat; si scelgono solo a mano | 5,00 € |
 
 Letti il 28/11/2026. Sono la resa a schermo: la vernice vera può scostarsi un po'. Lucidi, satinati, cromati, metallizzati e fluo si scelgono solo a mano.
 
