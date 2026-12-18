@@ -379,6 +379,213 @@
    "scritta": "LOOP",
    "seed": 1,
    "why": "Come verde acido ti consiglio NAPOLI: è il più saturo della gamma ed è l'opposto del fucsia. NAPOLI e bianco sono chiari quasi uguali e si distinguono per colore; se vuoi più stacco tra i due fondi, l'alternativa è SALERNO, lo stesso acido un po' più scuro."
+  },
+  "limone-magenta": {
+   "scritta": "LOOP",
+   "modo": "chat",
+   "extra": [],
+   "fondi": [
+    {
+     "sku": "LP-108",
+     "qty": 1,
+     "da": "tu",
+     "note": "il tuo fondo giallo: i conti valgono anche per SEVILLA e MALAGA"
+    }
+   ],
+   "layout": [
+    0
+   ],
+   "modificata": false,
+   "brief": "tre combo per il fondo giallo, con i colori che hai",
+   "ordine": 7,
+   "nome": "Limone & Magenta",
+   "pattern": "pois",
+   "seed": 707,
+   "fill": [
+    {
+     "sku": "LP-161",
+     "qty": 3,
+     "da": "io",
+     "note": "le lettere: il fucsia sta dall'altra parte del cerchio rispetto al giallo",
+     "alt": {
+      "sku": "LP-147",
+      "why": "rosa più chiaro, ne hai 3"
+     }
+    },
+    {
+     "sku": "LP-203",
+     "qty": 1,
+     "da": "io",
+     "note": "sfuma il fondo delle lettere: ciano pieno, a contrasto col fucsia",
+     "alt": {
+      "sku": "LP-204",
+      "why": "ciano più blu, ne hai 2"
+     }
+    }
+   ],
+   "design": [
+    {
+     "sku": "LP-164",
+     "qty": 1,
+     "da": "io",
+     "note": "tono su tono più scuro di PORTO",
+     "alt": {
+      "sku": "LP-192",
+      "why": "prugna più scuro, ne hai 2"
+     }
+    }
+   ],
+   "outline": [
+    {
+     "sku": "LP-194",
+     "qty": 2,
+     "da": "io",
+     "note": "stacca 4,3:1 da PORTO e 9,7:1 dal giallo",
+     "alt": {
+      "sku": "LP-104",
+      "why": "stacca uguale, ne hai 6"
+     }
+    }
+   ],
+   "why": "Fucsia e ciano sono i due colori più lontani dal giallo: il pezzo esce dal fondo anche prima dell'outline. TALLINN è un viola quasi nero, quindi lega col fucsia invece di spezzarlo. Hai tutto sullo stand."
+  },
+  "limone-pervinca": {
+   "scritta": "LOOP",
+   "modo": "chat",
+   "extra": [],
+   "fondi": [
+    {
+     "sku": "LP-108",
+     "qty": 1,
+     "da": "tu",
+     "note": "il tuo fondo giallo: i conti valgono anche per SEVILLA e MALAGA"
+    }
+   ],
+   "layout": [
+    0
+   ],
+   "modificata": false,
+   "brief": "tre combo per il fondo giallo, con i colori che hai",
+   "ordine": 8,
+   "nome": "Limone & Pervinca",
+   "pattern": "strisce",
+   "seed": 808,
+   "fill": [
+    {
+     "sku": "LP-205",
+     "qty": 3,
+     "da": "io",
+     "note": "sul muro usa Flame COSMOS BLUE LIGHT 424, che hai in 3: Capmix non ha la carta Flame e LILLE è il Loop più vicino",
+     "alt": {
+      "sku": "LP-207",
+      "why": "blu più scuro, ne hai 2"
+     }
+    },
+    {
+     "sku": "LP-249",
+     "qty": 1,
+     "da": "io",
+     "note": "sfuma il fondo delle lettere: acqua chiaro",
+     "alt": {
+      "sku": "LP-201",
+      "why": "azzurro chiaro, ne hai 3"
+     }
+    }
+   ],
+   "design": [
+    {
+     "sku": "LP-206",
+     "qty": 1,
+     "da": "io",
+     "note": "tono su tono più scuro del blu delle lettere",
+     "alt": {
+      "sku": "LP-207",
+      "why": "ancora più scuro, ne hai 2"
+     }
+    }
+   ],
+   "outline": [
+    {
+     "sku": "LP-218",
+     "qty": 2,
+     "da": "io",
+     "note": "blu notte: stacca 4,4:1 da COSMOS (3,2:1 da LILLE) e 9,3:1 dal giallo",
+     "alt": {
+      "sku": "LP-104",
+      "why": "stacca 4,5:1, ne hai 6"
+     }
+    }
+   ],
+   "why": "Il pervinca di COSMOS BLUE LIGHT è il complementare esatto del giallo. È il motivo per cui l'hai preso: qui lavora da dominante. Flame su Loop: provalo prima in un angolo."
+  },
+  "limone-smeraldo": {
+   "scritta": "LOOP",
+   "modo": "chat",
+   "extra": [],
+   "fondi": [
+    {
+     "sku": "LP-108",
+     "qty": 1,
+     "da": "tu",
+     "note": "il tuo fondo giallo: i conti valgono anche per SEVILLA e MALAGA"
+    }
+   ],
+   "layout": [
+    0
+   ],
+   "modificata": false,
+   "brief": "tre combo per il fondo giallo, con i colori che hai",
+   "ordine": 9,
+   "nome": "Limone & Smeraldo",
+   "pattern": "bolle",
+   "seed": 909,
+   "fill": [
+    {
+     "sku": "LP-259",
+     "qty": 3,
+     "da": "io",
+     "note": "le lettere: smeraldo pieno",
+     "alt": {
+      "sku": "LP-272",
+      "why": "verde salvia più spento, ne hai 3"
+     }
+    },
+    {
+     "sku": "LP-155",
+     "qty": 1,
+     "da": "io",
+     "note": "sfuma il fondo delle lettere: rosa, a contrasto col verde",
+     "alt": {
+      "sku": "LP-151",
+      "why": "rosa più chiaro, ne hai 3"
+     }
+    }
+   ],
+   "design": [
+    {
+     "sku": "LP-256",
+     "qty": 1,
+     "da": "io",
+     "note": "tono su tono più chiaro dello smeraldo",
+     "alt": {
+      "sku": "LP-257",
+      "why": "verde acqua, ne hai 2"
+     }
+    }
+   ],
+   "outline": [
+    {
+     "sku": "LP-255",
+     "qty": 2,
+     "da": "io",
+     "note": "petrolio: stacca 5:1 dalle lettere e 7,2:1 dal giallo",
+     "alt": {
+      "sku": "LP-104",
+      "why": "stacca di più (6,7:1), ne hai 6"
+     }
+    }
+   ],
+   "why": "La più fresca delle tre: verde e rosa sul giallo. Lo smeraldo è abbastanza lontano dal giallo da non confondersi, e l'outline petrolio lo chiude senza appesantirlo. Hai tutto sullo stand."
   }
  },
  "colori": [
@@ -452,6 +659,50 @@
     "LP-164",
     "LP-183",
     "LP-185"
+   ]
+  },
+  {
+   "id": "ordine-arrivato-2026-12-18",
+   "skus": [
+    "LP-100",
+    "LP-104",
+    "LP-108",
+    "LP-123",
+    "LP-128",
+    "LP-138",
+    "LP-143",
+    "LP-147",
+    "LP-155",
+    "LP-161",
+    "LP-181",
+    "LP-185",
+    "LP-186",
+    "LP-189",
+    "LP-191",
+    "LP-192",
+    "LP-194",
+    "LP-205",
+    "LP-206",
+    "LP-207",
+    "LP-218",
+    "LP-249",
+    "LP-255",
+    "LP-256",
+    "LP-257",
+    "LP-259",
+    "LP-263",
+    "LP-270",
+    "LP-276",
+    "LP-278",
+    "LP-279",
+    "LP-303",
+    "LP-309",
+    "LP-314",
+    "LP-325",
+    "LP-375",
+    "LP-380",
+    "KLP:KLP423",
+    "KLP:KLP536"
    ]
   }
  ]
