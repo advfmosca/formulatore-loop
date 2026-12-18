@@ -892,7 +892,9 @@ function writeLocal(){
   catch(e){ setStatus("err", "st.noSpace"); return false; }
 }
 function save(d){ localData.designs[d.id] = JSON.parse(JSON.stringify(serialize(d))); localData.deleted = localData.deleted.filter(x => x !== d.id); writeLocal(); }
-function saveInventory(){ localData.inventory = Array.from(inventory).sort(); writeLocal(); }
+/* i codici che questa versione non conosce (per esempio da una versione più nuova) si conservano, non si cancellano */
+let invSconosciuti = [];
+function saveInventory(){ localData.inventory = Array.from(inventory).concat(invSconosciuti).sort(); writeLocal(); }
 function mutate(d, fn){ fn(d); d.modificata = true; save(d); render(); }
 function removeDesign(d){
   designs = designs.filter(x => x.id !== d.id);
@@ -1797,9 +1799,12 @@ render();
       else setStatus("err", "st.noCombos");
     } catch(e){ setStatus("err", "st.offline"); }
   }
-  inventory = new Set((localData.inventory || baseInv).filter(x => BY.has(x)));
+  const invSalvato = localData.inventory || baseInv;
+  inventory = new Set(invSalvato.filter(x => BY.has(x)));
+  invSconosciuti = invSalvato.filter(x => !BY.has(x));
   /* gruppi di colori letti dalle foto (combos.json, «colori»): ognuno si applica una volta sola per dispositivo, così quelli tolti a mano non ricompaiono; «togli» leva i colori finiti */
-  const nuovi = lotti.filter(l => l && l.id && Array.isArray(l.skus) && !localData.caricati.includes(String(l.id)));
+  /* un gruppo si applica solo se questa versione conosce tutti i suoi colori: se no aspetta la versione giusta */
+  const nuovi = lotti.filter(l => l && l.id && Array.isArray(l.skus) && !localData.caricati.includes(String(l.id)) && l.skus.every(x => BY.has(String(x))));
   if (nuovi.length){
     nuovi.forEach(l => { l.skus.forEach(x => { if (BY.has(String(x))) inventory.add(String(x)); }); (Array.isArray(l.togli) ? l.togli : []).forEach(x => inventory.delete(String(x))); localData.caricati.push(String(l.id)); });
     saveInventory();
